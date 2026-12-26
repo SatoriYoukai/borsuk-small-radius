@@ -1,0 +1,656 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Tetrahedral fans and five-part Borsuk partitions in four dimensions}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pos}{\operatorname{pos}}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\med}{med}
+\title{Tetrahedral fans and five-part Borsuk partitions\\in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A bounded set in Euclidean four-space of diameter $D>0$ lying in a ball
+of squared radius $0.3163D^2$ can be partitioned into at most five sets
+of diameter less than $\sqrt{0.9998}\,D$. We balance five pairs of
+supports and divide a three-dimensional projection into four tetrahedral
+cones. To obtain a fifth part, we collect endpoints of long chords on
+one side of the projection hyperplane, allowing some endpoints to move
+to neighbouring cones. A product inequality shows that failure on both
+sides forces a cross pair longer than the diameter. Three scalar inequalities in the proof are
+verified by exhaustive subdivision with integer arithmetic.
+\end{abstract}
+
+\section{The radius condition}
+
+Let $D=\diam X=\sup_{x,y\in X}|x-y|$ for a bounded set $X\subset\R^4$,
+and let $R(X)$ be the least radius of a closed ball containing $X$.
+We use Euclidean distance throughout. All terminating decimals are exact.
+
+\begin{theorem}\label{thm}
+If $D>0$ and $R(X)^2/D^2\le 0.3163$, then $X$ admits a partition
+into at most five nonempty sets $X_i$ such that
+\[
+             \max_i\diam X_i < \sqrt{0.9998}\,D < 0.9999D .
+\]
+\end{theorem}
+
+There is no restriction on the number of points supporting the
+enclosing ball. The proof applies to infinite sets and gives a bound
+on the supremum of distances in each part. It does not settle the
+four-dimensional Borsuk problem for arbitrary radius.
+
+\paragraph{Related results.}
+For the ratio $R(X)^2/D^2$, preprints using rotations of a regular
+four-simplex give small-radius thresholds of $0.3092$,
+$0.30922$, $0.3092204$ and $0.30936$, respectively
+\cite[Theorem~1]{P}, \cite[Theorem~1.1]{X}, \cite{K},
+\cite[Theorem~1]{C}. Cheng gives the explicit diameter bound
+$\sqrt{309360/309361}\,D$ in the last range.
+A result in the research notes of Sager611 \cite{Sband} gives
+a bound of $0.9997D$ for compact sets with ratio in $[0.30922,0.32]$
+when the centre is in the convex hull of three points on the
+circumsphere. These comparisons concern the stated results.
+We do not rely on the associated computations.
+
+\paragraph{Examples at the endpoint.}
+Take $r=0.3163$ and $k=4$ or $5$. Let $u_1,\ldots,u_k$ be the
+vertices of a regular simplex centred at zero with $|u_i|=\sqrt r$.
+Their pairwise squared distances are $2kr/(k-1)<1$. Let $v$ be the
+unit vector in the direction $u_1+u_2-u_3-u_4$. Since
+$u_i\cdot u_j=-r/(k-1)$ for $i\ne j$,
+\[
+       |u_i\cdot v|\le \sqrt{kr/(4(k-1))}<3/4-r.
+\]
+Thus both $\pm v/2$ are at distance less than one from every vertex.
+Adjoin two sufficiently small antipodal closed caps of positive
+angular radius around these points on the sphere of radius $1/2$.
+The resulting set has full affine dimension and infinitely many
+diameter pairs, all of length one. The mean squared distance from
+the vertices to any centre $y$ is $r+|y|^2$, so the original ball
+is minimal. Only the vertices lie on its boundary, and all $k$ are
+needed to express zero as a convex combination. In particular the
+three-point hypothesis fails.
+
+\section{Choosing one side for the fifth part}
+
+We first give a criterion which separates the covering argument from
+the estimates on cones. Let $K$ be a compact set of diameter one and
+$0<\lambda<1$. Call a pair \emph{long} if its distance is at least
+$\lambda$. Let $K_1,\ldots,K_4$ be compact sets covering $K$, each
+contained in $K$. Assume that for a continuous height function $z$ on
+$K$, every long pair in a common $K_i$ has heights of opposite strict
+signs. Denote by $W_\eps$ the set of all endpoints of such pairs
+with $\eps z>0$, where $\eps=\pm1$. The sets $W_\eps$ are compact.
+Indeed, the sign test can be made weak, and the definition then uses
+projections of finitely many compact sets.
+
+For $i=1,\ldots,4$ let $U_i$ be relatively open in $K$. We allow a
+point of $U_i$ to move to part $i$. Assume that $U_i$ forms no long
+pair with $K_i$ and that $\bigcup_i U_i$ contains no long pair.
+Set
+\[
+             E_\eps=W_\eps\setminus\bigcup_i U_i .
+\]
+
+\begin{proposition}\label{swap}
+Suppose the points of $E_+\cup E_-$ carry labels $+$ or $-$
+and nonnegative weights $M$. Assume the following two properties.
+\begin{enumerate}
+\item Each long pair in one $E_\eps$ has opposite labels and
+weight product greater than one.
+\item A pair with one point in each $E_\eps$ and opposite labels
+has weight product at most one.
+\end{enumerate}
+Then $K$ has a cover by at most five compact sets of diameter
+strictly less than $\lambda$.
+\end{proposition}
+
+\begin{proof}
+If both $E_+$ and $E_-$ contain a long pair, the product of the
+four weights exceeds one. Pair the four points again, this time
+across the two sides, matching opposite labels. Each new product
+is at most one, a contradiction.
+
+Choose $\eps$ so that $E_\eps$ contains no long pair. As it is compact,
+it has a relatively open neighbourhood $O$ whose closure in $K$ has
+diameter less than $\lambda$. Use a sufficiently small metric
+neighbourhood, or take $O=\varnothing$ if $E_\eps$ is empty.
+The compact remainder $W_\eps\setminus O$ is covered by the $U_i$.
+Cover it by finitely many relatively open balls each with closure in
+some $U_i$, and let $V_i$ be the union of the balls assigned to $i$.
+Then $\overline V_i\subset U_i$. Use the sets
+\[
+ \overline O,\qquad
+ \left(K_i\setminus\left(O\cup\bigcup_j V_j\right)\right)
+                 \cup \overline V_i \qquad (1\le i\le4).
+\]
+They are compact and cover $K$. Every long pair in an original part
+has lost at least its endpoint on the chosen side. The assumptions
+on the $U_i$ exclude new long pairs. Discarding empty members gives
+the desired cover by compactness.
+\end{proof}
+
+\section{Five balanced directions and four cones}
+
+Scale by $1/D$, translate a centre of the enclosing ball to zero and
+take the closure to obtain a compact set $K$ of diameter one. Fix
+\begin{equation}\label{constants}
+\begin{gathered}
+ r=0.3163,\qquad \eta=0.0001,\qquad \lambda=\sqrt{1-2\eta},\qquad
+ d=\lambda^2/2-r=0.1836,\\
+ p=0.39,\qquad B=\tfrac12\sqrt{1+p^2}.
+\end{gathered}
+\end{equation}
+Thus $|X|^2\le r$ for $X\in K$. A long pair $X,Y$ satisfies
+\begin{equation}\label{long}
+ -X\cdot Y\ge d+\tfrac12(\delta_X+\delta_Y),
+ \qquad \delta_X=r-|X|^2.
+\end{equation}
+
+\subsection{Balancing the supports}
+Sager611 \cite[Section~1]{Sfan} uses odd support differences
+to balance three directions for a four-dimensional Borsuk partition. We need a particular arrangement of
+five directions. We use the following special case of the Stiefel
+manifold theorem of Chan, Chen, Frick and Hull
+\cite[Theorem~1.1]{CCFH}. We include its proof for completeness.
+
+\begin{lemma}\label{frame}
+Let $V$ be the space of orthonormal triples $(n,e_1,e_2)$ in $\R^4$.
+A continuous map $F\colon V\to\R^3\oplus\R^2\oplus\R$ has a zero
+if reversing any one column negates the corresponding output block
+and leaves the other two blocks unchanged.
+\end{lemma}
+
+\begin{proof}
+Completing the triple to a positively oriented frame identifies $V$
+with $SO(4)$, a closed smooth six-manifold. The sign changes form
+a group $G$ of order eight acting freely on $V$. In fixed coordinates
+the equivariant map
+\[
+ F^0=\big((n_2,n_3,n_4),\ ((e_1)_3,(e_1)_4),\ (e_2)_4\big)
+\]
+has a single orbit of zeros, the first three coordinate vectors
+with arbitrary signs. At the standard frame the differential reads
+off the six entries below the diagonal of a skew-symmetric matrix.
+Hence every zero is transverse.
+
+If $F$ has no zero, approximate it uniformly by a smooth map and
+average the approximation over $G$, conjugating by the domain and
+target actions. The error does not increase, so compactness gives
+a smooth equivariant map $F^1$ without zeros. In the straight-line
+homotopy from $F^0$ to $F^1$ add the equivariant perturbation
+\[
+       s(1-s)(A_0 n,A_1 e_1,A_2 e_2),\qquad 0\le s\le1,
+\]
+with independent real matrices of the indicated output sizes.
+In the interior, variation of the matrices spans the target.
+Thus the total interior zero set is smooth. By Sard's theorem the
+projection of this set to the matrix parameters has a regular
+value. At such a parameter the homotopy is transverse to zero,
+since any parameter variation can be cancelled by a variation
+of the frame and time. The end maps are already transverse.
+This gives a compact one-manifold with boundary, with precisely
+one orbit of boundary points. Its quotient by the free finite
+group $G$ is a compact one-manifold with just one boundary point,
+which is impossible.
+\end{proof}
+
+Write $\ell(u)=\max_{X\in K}u\cdot X$ and $f(u)=\ell(u)-\ell(-u)$.
+For $i=1,2$ put
+\[
+ u_i^\pm=\frac{pn\pm e_i}{\sqrt{1+p^2}},\qquad
+ M_i=f(u_i^+)+f(u_i^-),\qquad D_i=f(u_i^+)-f(u_i^-).
+\]
+Apply Lemma~\ref{frame} to
+$\big((f(n),M_1,M_2),(D_1,0),D_2\big)$. Indeed $f$ is continuous
+and odd. Reversing $n$ exchanges and negates the two arguments
+in each pair, while reversing $e_i$ only exchanges the $i$th pair.
+At a zero, both supports in each of the five directions $n,u_i^\pm$
+are equal and hence at most $1/2$, since their sum is at most one.
+Complete the frame and use coordinates $(e_1,e_2,e_3,n)$. For
+$X=(x,z)\in K$ we have
+\begin{equation}\label{slabs}
+   |z|\le 1/2,\qquad
+   \max(|x_1|,|x_2|)+p|z|\le B .
+\end{equation}
+The second estimate controls two of the three horizontal axes.
+
+\subsection{The horizontal cones}
+Let $s_1,\ldots,s_4$ be the four sign vectors of length three
+whose coordinate product is positive. Set
+\[
+ T_i=\{x:x\cdot s_i=\min_j x\cdot s_j\}
+      =\pos\{s_j:j\ne i\},
+ \qquad K_i=\{(x,z)\in K:x\in T_i\}.
+\]
+Here $\pos$ denotes the nonnegative span. The equality follows
+from $s_i\cdot s_j=4\delta_{ij}-1$, since the coefficient of
+$s_j$ in the indicated basis is $x\cdot(s_j-s_i)/4$.
+We keep ties, so the four $K_i$ form a compact cover.
+
+Sort the absolute values of the coordinates of $x$ as $a\ge b\ge c$,
+and let $\sigma$ be the sign of $x_1 x_2 x_3$, with either choice
+at zero. Write $\rho^2=a^2+b^2+c^2$, $u=a-b$ and $v_+=\max(v,0)$.
+
+\begin{lemma}\label{cone}
+For $x\in T_i$, define
+$m=\big(\max_{y\in T_i,\ |y|\le1}(-x\cdot y)\big)^2$. Then
+\begin{equation}\label{m}
+ m=\begin{cases}
+     (u-c)_+^2/3 & \sigma=-1,\\
+     (u+c)^2/3   & \sigma=1,\quad u\ge2c,\\
+     u^2/2+c^2   & \sigma=1,\quad u\le2c.
+    \end{cases}
+\end{equation}
+In particular $m\le \rho^2/3$. The quantity $q=\rho^2-m$ satisfies
+\begin{equation}\label{q}
+ q\ge (a+b)^2/2,\qquad
+ q=(a+b)^2/2+(u-2c)_+^2/6 \quad\text{if }\sigma=1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Permuting coordinates and changing an even number of signs puts
+$x$ in the form $(a,b,\sigma c)$. We may first assume strict order
+and nonzero coordinates. Then the minimizing sign vector is
+$(-1,-1,1)$, and the cone has generators
+\[
+ A=(1,1,1),\quad C=(1,-1,-1),\quad F=(-1,1,-1).
+\]
+In the first two cases of \eqref{m} put $v=\alpha F/3$ with
+$\alpha=(u+\sigma c)_+$. The inner products of $-x-v$ with $A,C,F$
+are respectively
+\[
+ -a-b-\sigma c+\alpha/3,\quad
+ -u+\sigma c+\alpha/3,\quad u+\sigma c-\alpha .
+\]
+All three are nonpositive, and $(-x-v)\cdot v=0$.
+In the last case put
+\[
+ v=(-u/2,u/2,-c)=\tfrac{2c-u}{4}C+\tfrac{2c+u}{4}F .
+\]
+The same assertions hold since $-x-v=(-(a+b)/2,-(a+b)/2,0)$.
+Thus $-x\cdot y\le v\cdot y\le |v|$ on the truncated cone, with
+equality at $v/|v|$ if $v\ne0$ and at zero otherwise.
+This proves \eqref{m}. Approximation from the interior of each
+fixed cone gives the formula on boundaries by continuity. The
+two sign choices give the same value for $c=0$.
+
+Equation \eqref{q} follows by substitution, using $m\le u^2/3$
+for the negative sign. In the first two cases $m\le a^2/3$. In the
+last case $q=(a+b)^2/2$ and $a\le3b$, so
+\[
+ 3(a+b)^2-4\rho^2\ge(a-b)(5b-a)\ge0 .
+\]
+This gives $q\ge2\rho^2/3$ as required.
+\end{proof}
+
+In particular, two points in a common $K_i$ whose heights have
+nonnegative product have inner product at least $-r/\sqrt3>-d$.
+By \eqref{long} all long pairs in $K_i$ cross the horizontal
+hyperplane, as required in Proposition~\ref{swap}. For the angular
+bound $-1/\sqrt3$ on unit directions in a tetrahedral cone see also
+the contact star example in \cite{Sstar}. We will use the pointwise
+formula \eqref{m} as well.
+
+\section{Restrictions on the endpoints}
+
+\subsection{Witnesses in the original cone}
+For $X=(x,\eps h)\in W_\eps$ choose a witness
+$Y=(y,-\eps v)$ with $h,v>0$ in a common $K_i$ forming a long
+pair with $X$. Set
+\[
+    L=r-d^2/r,\qquad w=r-1/4.
+\]
+Using Lemma~\ref{cone} and Cauchy--Schwarz,
+\[
+ d\le -X\cdot Y\le hv+\sqrt{m(r-v^2)}
+       \le \sqrt{r(h^2+m)}.
+\]
+Consequently $q\le L$ since $\rho^2+h^2\le r$.
+As $2m\le q$, we obtain
+\begin{equation}\label{base}
+  q\le L,\qquad m\le L/2,\qquad h^2\ge d^2/r-m .
+\end{equation}
+The restriction $v\le1/2$ gives a better bound when $m$ is small.
+In fact
+\begin{equation}\label{height}
+ \sqrt m\le d\sqrt w/r
+       \quad\Longrightarrow\quad h\ge2d-2\sqrt{wm}.
+\end{equation}
+Under this hypothesis $(d-\sqrt{m(r-v^2)})/v$ is nonincreasing
+on $(0,1/2]$, as the derivative has the sign of
+$r\sqrt m/\sqrt{r-v^2}-d$. Its value at $1/2$ gives \eqref{height}.
+
+If $\sigma=-1$ and $b+c>a$, the maximum in Lemma~\ref{cone}
+is zero. Retaining the sign of the inner product yields
+\begin{equation}\label{negative}
+ h\ge\min\{\lambda^2-r-1/4,\,
+             2d+2\sqrt{w/3}\,(b+c-a)\}.
+\end{equation}
+Indeed $x=(a,b,-c)$ in the normalized coordinates has inner
+product at least $b+c-a$ with each of the three generators, also
+in case of ties by continuity. Hence $x\cdot y\ge (b+c-a)|y|/\sqrt3$.
+Putting $\xi=|y|$ gives
+\[
+  \lambda^2\le r+v^2+\xi^2+2hv-2(b+c-a)\xi/\sqrt3.
+\]
+The right side is convex in $\xi$. It must reach at least
+$\lambda^2$ at zero or $\sqrt{r-v^2}$. At zero use $v\le1/2$.
+At the other endpoint use also $\sqrt{r-v^2}\ge\sqrt w$.
+This proves \eqref{negative}.
+
+\subsection{Two possible moves}
+Set $\tau=0.258$. For any $s_j$ and either $k=1,2$ let
+$s_{\pi_k(j)}$ be obtained by retaining coordinate $k$ and reversing
+the other two. Define $U_i$ to be the union, over $(j,k)$ with
+$\pi_k(j)=i$, of the sets
+\[
+ \big\{(x,z)=X\in K: (s_j)_l x_l>\tau\ (l=1,2,3),\
+               |X-Y|<\lambda\ \text{for all }Y\in K_i\big\}.
+\]
+These are relatively open since $K_i$ is compact. The two sign
+vectors associated with any two points $X,Y\in\bigcup_i U_i$
+agree somewhere, since both coordinate products are positive.
+Therefore
+\[
+ |X-Y|^2=2|X|^2+2|Y|^2-|X+Y|^2
+          \le 4r-4\tau^2<\lambda^2.
+\]
+The moves meet all requirements of Proposition~\ref{swap}.
+
+Now take $X\in E_\eps$ with $\sigma=1$ and $c>\tau$. Let
+$A_i=|x_i|$, $t=0.2$ and define
+\[
+ J_k=(A_k-t)^2+(A_i-A_l)^2/2
+       \quad(\{i,k,l\}=\{1,2,3\}),\qquad
+ J=\med(J_1,J_2,J_3).
+\]
+The failure of both moves implies
+\begin{equation}\label{neighbour}
+         d\le Bt+\sqrt r\,\sqrt{J+(h-pt)_+^2}.
+\end{equation}
+Indeed, write $s_j$ for the signs of $x$. For $k=1,2$ there is
+a $Y=(y,z')\in K_{\pi_k(j)}$ forming a long pair with $X$, since
+otherwise $X$ could move. Write $w_l=(s_j)_l y_l$ for each index
+$l$. With $i,l$ the two indices other than $k$, comparing
+$y\cdot s_{\pi_k(j)}$ with $y\cdot s_j$ gives $w_i+w_l\ge0$.
+Dropping the term $-(A_i+A_l)(w_i+w_l)/2$ gives
+\begin{align*}
+ d\le -X\cdot Y
+ &\le -tw_k-(A_k-t)w_k
+       -\tfrac12(A_i-A_l)(w_i-w_l)+h|z'|\\
+ &\le Bt+\sqrt r\,\sqrt{J_k+(h-pt)_+^2}.
+\end{align*}
+Here we used \eqref{slabs} on the first term and
+Cauchy--Schwarz on the rest, with $(w_i-w_l)^2/2\le w_i^2+w_l^2$.
+The median is at least $\min(J_1,J_2)$. This proves
+\eqref{neighbour} in a form independent of the coordinate ordering.
+
+\section{Pairing the endpoints}
+
+Call $(a,b,c,h,\sigma)$ admissible if $a\ge b\ge c\ge0$, $h\ge0$,
+$\sigma\in\{-1,1\}$ and $\delta=r-a^2-b^2-c^2-h^2\ge0$,
+subject to the following conditions.
+\begin{itemize}
+\item With $m$ from \eqref{m} and $q=a^2+b^2+c^2-m$,
+require \eqref{base} and the implication \eqref{height}.
+\item Require \eqref{negative} when $\sigma=-1$ and $b+c>a$.
+\item Require \eqref{neighbour} when $\sigma=1$ and $c>\tau$,
+using $(A_1,A_2,A_3)=(a,b,c)$ to compute the median.
+\end{itemize}
+Thus every point in either $E_\eps$ gives admissible data.
+
+\begin{lemma}[Integer verification]\label{check}
+For any two admissible tuples $(a,b,c,h,\sigma)$,
+$(a',b',c',g,\sigma')$, let
+\[
+       T=bb'-\sigma\sigma'cc',\qquad
+       P:\quad aa'+T\ge d+hg .
+\]
+Write $\delta,\delta'$ for their deficits. Then
+\begin{align}
+ ab'+ba'-\sigma\sigma'cc' &< d+hg, \label{diff}\\
+ P&\ \Longrightarrow\ \max(a+ph,a'+pg)>B, \label{axis}\\
+ P\ \text{or}\ aa'\ge d
+ &\ \Longrightarrow\ hg-T>\eta+\delta\delta'/(4d). \label{margin}
+\end{align}
+\end{lemma}
+
+The next section proves Lemma~\ref{check} by an integer calculation.
+We first explain the role of the three inequalities.
+
+\begin{proof}[Proof of Theorem~\ref{thm} assuming Lemma~\ref{check}]
+At each point of $E_+\cup E_-$ select a horizontal axis of largest
+absolute coordinate, breaking ties arbitrarily. Take the sign of this
+coordinate as the label, with either sign allowed at zero. Give
+weight zero to points selecting either $e_1$ or $e_2$. At points
+selecting $e_3$, put
+\begin{equation}\label{weight}
+             M(X)=\frac{a}{\sqrt d+\delta_X/(2\sqrt d)}.
+\end{equation}
+The denominator is the tangent upper bound at zero for
+$\sqrt{d+\delta_X}$. The product of two such denominators is
+$d+(\delta_X+\delta_Y)/2+\delta_X\delta_Y/(4d)$.
+
+Suppose $X=(x,\eps h),Y=(y,\eps g)$ form a long pair in $E_\eps$.
+By \eqref{long},
+\[
+ -x\cdot y\ge d+hg+(\delta_X+\delta_Y)/2 .
+\]
+If their selected axes differ, then
+\[
+ -x\cdot y\le ab'+ba'-\sigma\sigma'cc'.
+\]
+Indeed the sum of absolute coordinate products is at most
+$ab'+ba'+cc'$. If $a$ is paired with $b'$, use rearrangement on
+the remaining two entries. If $a$ is paired with $c'$, this gives
+$ac'+ba'+cb'$, smaller by $(a-c)(b'-c')$.
+For equal signs $\sigma=\sigma'$ at least one coordinate product
+is nonnegative, costing at least $2cc'$ when maximizing the negative
+inner product. This deduction also holds when $cc'=0$.
+If the selected axes agree but the labels agree too,
+$-x\cdot y\le -aa'+bb'+cc'\le bb'$, also bounded by the same
+right side. Inequality \eqref{diff} rules out both cases.
+
+For points on either side with matching selected axes and opposite
+labels,
+\begin{equation}\label{tail}
+             aa'-T\le -x\cdot y\le aa'+T .
+\end{equation}
+For $\sigma\ne\sigma'$ this is the triangle inequality. When
+$\sigma=\sigma'$ and $cc'>0$, the other two coordinate products
+have opposite signs, and $|bc'-cb'|\le bb'-cc'$. When $cc'=0$
+the bound follows directly.
+
+For our long pair this proves $P$, so \eqref{axis} and \eqref{slabs}
+force the common selected axis to be $e_3$. Furthermore,
+\[
+ aa'\ge d+\tfrac12(\delta_X+\delta_Y)+hg-T
+ > d+\tfrac12(\delta_X+\delta_Y)+\delta_X\delta_Y/(4d)
+\]
+by \eqref{margin}. Thus $M(X)M(Y)>1$.
+
+Now suppose a pair across the two sides has opposite labels and
+$M(X)M(Y)>1$. Both points must select $e_3$. Hence the pair satisfies
+\eqref{tail} and $aa'>d+(\delta_X+\delta_Y)/2$. Apply
+\eqref{margin} using $aa'\ge d$. Opposite vertical signs give
+\[
+ \begin{aligned}
+ |X-Y|^2
+ &\ge 2r-\delta_X-\delta_Y+2(aa'+hg-T)\\
+ &>2r+2d+2\eta=1 ,
+ \end{aligned}
+\]
+a contradiction. This proves the second property. Proposition~\ref{swap}
+now supplies the desired compact cover. Restrict it to the normalized
+original set, remove earlier members from each successive member,
+discard empty parts and undo the similarity. The strict bounds on
+the diameters persist under these operations.
+\end{proof}
+
+\section{The integer calculation}\label{verification}
+
+\begin{proof}[Proof of Lemma~\ref{check}]
+The accompanying program \texttt{verify.rs} subdivides the six
+horizontal variables. The two heights need no subdivision. Lower
+bounds for them give lower bounds for $hg$ and upper bounds for
+the deficits, the directions needed in all three tests.
+
+\paragraph{One point.}
+The routine \texttt{bounds} takes a sign and a closed box in
+$(a,b,c)$. Initially use
+\[
+ 0\le a\le\sqrt r,\qquad 0\le c\le b\le\sqrt{L/2},
+\]
+with endpoints rounded outwards. This covers all admissible tuples
+by $2b^2\le q\le L$. Raise lower endpoints and lower upper endpoints
+as required by $a\ge b\ge c$. Discard inconsistent boxes. Write
+$A,B_0,C$ for the resulting lower endpoints and $\bar A,\bar B_0,\bar C$
+for the upper endpoints. Use $N=A^2+B_0^2+C^2$ as a lower bound
+for $\rho^2$, discarding the box if $N>r$.
+
+For $\sigma=-1$, $q$ is nondecreasing in all three variables, as
+seen from $q=\rho^2-(a-b-c)_+^2/3$. Use its value at the lower
+corner as a lower bound. For $\sigma=1$ the expression on the
+right in \eqref{q} is nondecreasing in $a,b$ and nonincreasing in
+$c$. In particular its $b$ derivative is
+$a+b-(a-b-2c)_+/3\ge0$. Use $(A,B_0,\bar C)$.
+Discard if the lower bound exceeds $L$.
+In \eqref{m}, $m$ is nondecreasing in $u=a-b$ and is
+nondecreasing in $c$ for the positive sign, nonincreasing for the
+negative sign. The pieces match at $u=2c$.
+Thus an upper bound $\bar m$ is obtained by setting $u=\bar A-B_0$
+and $c=\bar C$ or $C$, respectively, and taking the minimum with
+$L/2$.
+
+Start a lower bound $H$ on $h$ at $\sqrt{d^2/r-\bar m}$, whose
+radicand is positive by $3d^2>r^2$. Increase $H$ by taking its
+maximum with the following applicable bounds.
+\begin{enumerate}
+\item For a negative sign with $B_0+C>\bar A$, use
+\eqref{negative} with $b+c-a$ replaced by $B_0+C-\bar A$.
+Otherwise, if $\bar m r^2\le d^2 w$, use \eqref{height} with
+$m$ replaced by $\bar m$.
+\item For a positive sign with $C>\tau$, bound each $J_k$ from
+above by replacing $A_k$ by its upper endpoint (greater than $t$)
+and $|A_i-A_l|$ by the upper endpoint of the larger coordinate
+minus the lower endpoint of the smaller. The median $\bar J$ of
+these bounds is an upper bound for $J$. If
+$\bar J<(d-tB)^2/r$, then $d>tB$ and \eqref{neighbour} give
+\[
+                 h\ge pt+\sqrt{(d-tB)^2/r-\bar J}.
+\]
+\end{enumerate}
+Finally $\bar\delta=r-N-H^2$ is an upper bound for $\delta$.
+Discard if it is negative.
+
+\paragraph{Two points.}
+In \texttt{certified}, the term $-\sigma\sigma'cc'$ is bounded
+above by $-CC'$ for equal signs and by $\bar C\bar C'$ otherwise.
+Use upper endpoints in the remaining horizontal products and
+$HH'$ as a lower bound for $hg$. With these bounds, first check
+\eqref{diff}. Mark $P$ as possible if the upper bound for $aa'+T$
+is at least $d+HH'$. In this case require
+$\max(A+pH,A'+pH')>B$ for \eqref{axis}. If $P$ is possible or
+$\bar A\bar A'\ge d$, require
+\[
+       4d(HH'-\bar T-\eta)>\bar\delta\bar\delta'
+\]
+for \eqref{margin}, where $\bar T$ is the upper bound just described.
+The box pair is certified only if all required tests pass.
+
+\paragraph{Rounding and subdivision.}
+Lengths have integer scale $S=10^6$ and squared lengths have scale
+$S^2$. The program uses signed 128-bit arithmetic for bounds and
+unsigned 64-bit node counts, with overflow checks enabled. Its
+\texttt{R}, \texttt{D} and \texttt{LOSS} represent $r,d,\eta$,
+respectively. All divisions for rounding bounds have nonnegative
+numerators. Integer division and \texttt{isqrt} round down,
+\texttt{up} divides rounding up, and one is added to floor square
+roots when an upper bound is needed. In particular,
+\texttt{BASE} rounds $d^2/r$ down, giving an upper bound for $L$.
+The bounds used for $B$ and $2\sqrt w$ round up, those for
+$2\sqrt{w/3}$ and $(d-tB)^2/r$ round down. In the last expression
+we subtract $t$ times the upper bound for $B$ before squaring,
+checking positivity first by the assertion in \texttt{main}.
+Products in the margin test have scale $S^4$ on both sides.
+
+If the tests leave a box pair undecided, \texttt{check} selects a
+longest edge after weighting the widths for each triple by $(3,2,2)$.
+It splits that edge at the integer midpoint rounded down, including
+the split point in both children. An edge too short to split causes
+failure. Each child surviving \texttt{bounds} is checked recursively.
+The tests are symmetric under interchanging points, so three sign
+pairs suffice. The complete run gives the following numbers of
+calls to \texttt{check}, including internal nodes.
+\[
+\begin{array}{c|rrr}
+  (\sigma,\sigma') &(+,+)&(+,-)&(-,-)\\ \hline
+  \text{calls}&2\,475\,344&2\,042\,989&2\,110
+\end{array}
+\]
+Every surviving box pair is certified or covered by its children.
+This exhausts the continuous domain and proves the lemma.
+\end{proof}
+
+\section*{Disclosure}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, wrote the
+manuscript and verification code, and conducted the internal reviews.
+There has been no independent human verification. We make no
+priority claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CCFH}
+Y.~H.~Chan, S.~Chen, F.~Frick and J.~T.~Hull,
+\emph{Borsuk--Ulam theorems for products of spheres and Stiefel
+manifolds revisited}, \href{https://arxiv.org/abs/1902.00935v2}{arXiv:1902.00935v2}
+(2019), pp.~1--2.
+
+\bibitem{C}
+L.~Cheng, \emph{Five-part Borsuk partitions at small radius in four
+dimensions}, preprint, 17 December 2026,
+\href{https://github.com/LetianCheng-Math/borsuk-four-small-radius/blob/c1cd665f869520056b0a2a13a0615394d17651d1/output/pdf/paper.pdf}{GitHub, revision \texttt{c1cd665f}, p.~1}.
+
+\bibitem{K}
+A.~Kolpakov, \emph{A five-part partition for small circumradius in
+four dimensions}, research note,
+\href{https://github.com/sashakolpakov/borsuk-parity/blob/3c6dd4a6614b648a68c128bfd41718471d8cee84/tools/d4small/README.md}{GitHub, revision \texttt{3c6dd4a6}, \texttt{tools/d4small}}.
+
+\bibitem{P}
+A.~R.~Pullagurla,
+\emph{Five-part Borsuk partitions in $\R^4$ for squared circumradius
+at most $773/2500$, and further five-part criteria (computer-assisted)},
+preprint, 5 December 2026,
+\href{https://doi.org/10.5281/zenodo.24829824}{Zenodo 24829824}.
+
+\bibitem{Sband}
+Sager611, \emph{Three contacts, $0.30922\le r\le0.32$:
+one partition for each contact triangle}, research notes,
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/agents/borsukband4/PROOF.md}{GitHub, revision \texttt{7d89de15}, \texttt{borsukband4/PROOF.md}}.
+
+\bibitem{Sfan}
+Sager611, \emph{Open4: four vacant directions give a good simplex fan},
+research notes,
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/agents/fantopo/REVIEW_REQUEST.md}{GitHub, revision \texttt{7d89de15}, \texttt{fantopo/REVIEW\_REQUEST.md}}.
+
+\bibitem{Sstar}
+Sager611, the contact star example at squared radius $1/3$, research notes,
+\href{https://github.com/Sager611/riemann/blob/7d89de15eadea4cfb0a88fac1f34c129c05e8390/Borsuk/agents/fanwit/NW.md}{GitHub, revision \texttt{7d89de15}, \texttt{fanwit/NW.md}, lines 171--179}.
+
+\bibitem{X}
+C.~Xiang, \emph{Five-part Borsuk partitions in four dimensions at
+small and large circumradius}, preprint, 14 December 2026,
+\href{https://hexagonmath.org/pdf/2612.02070v1}{Hexagon 2612.02070v1}, p.~1.
+\end{thebibliography}
+\end{document}
