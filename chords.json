@@ -1,0 +1,306 @@
+{
+  "transfer": [
+    "near 1 109656",
+    "near -1 155202",
+    "AA 92503",
+    "alternate 638",
+    "fifth 1420 398",
+    "fifth 1040 288"
+  ],
+  "gates": [
+    "near 1 65996",
+    "near -1 142280",
+    "axis 76999",
+    "axis 34972",
+    "axis 32462",
+    "axis 35445",
+    "axis 38618",
+    "axis 110085",
+    "fifth 1265 736",
+    "fifth 1058 732",
+    "fifth 973 710",
+    "fifth 959 695",
+    "fifth 687 481",
+    "fifth 679 395",
+    "fifth 630 235",
+    "alternate 978"
+  ],
+  "types": [
+    "constants PASS",
+    "M0 nodes=97314 PASS",
+    "M1 nodes=3401220 PASS",
+    "M2 nodes=2612910 PASS",
+    "C0 nodes=765402 PASS",
+    "C1 nodes=5347862 PASS",
+    "P0 nodes=38319 PASS",
+    "P1 nodes=1987543 PASS",
+    "P2 nodes=69330 PASS",
+    "S0 nodes=67463 PASS",
+    "S1 nodes=13624 PASS",
+    "S2 nodes=17101 PASS"
+  ],
+  "positive": [
+    "constants PASS",
+    "example PASS",
+    "nodes=3749005 PASS"
+  ],
+  "ordinary": [
+    "constants PASS",
+    "nodes=441512 PASS"
+  ],
+  "witness": [
+    "PASS near=true free=false boxes=475",
+    "PASS near=true free=true boxes=595",
+    "PASS near=false free=false boxes=4335"
+  ],
+  "parallel": [
+    "constants PASS",
+    "0 512001 PASS",
+    "1 95277 PASS",
+    "2 301083 PASS"
+  ],
+  "negative": [
+    "constants PASS",
+    "0 3232394 PASS",
+    "1 1089971 PASS",
+    "2 669 PASS"
+  ],
+  "critical": [
+    "constants PASS",
+    "M mismatch=false PASS n=1627",
+    "M mismatch=true PASS n=1687",
+    "P 111 PASS n=73513",
+    "P 112 PASS n=47088",
+    "P 121 PASS n=127954",
+    "P 122 PASS n=124163",
+    "P 211 PASS n=953990",
+    "P 212 PASS n=32138",
+    "P 221 PASS n=951182",
+    "P 222 PASS n=70809"
+  ],
+  "transverse": [
+    "constants PASS",
+    "P 111 PASS n=67905",
+    "P 112 PASS n=51999",
+    "P 121 PASS n=128775",
+    "P 122 PASS n=131981",
+    "P 211 PASS n=371450",
+    "P 212 PASS n=32115",
+    "P 221 PASS n=1745944",
+    "P 222 PASS n=78117",
+    "M PASS n=961233"
+  ],
+  "pairing": [
+    "Base 1 1 2546003 PASS",
+    "Base 1 -1 1996518 PASS",
+    "Base -1 -1 891714 PASS",
+    "Wide 1 1 94133 PASS",
+    "MidSign 1 1 57808 PASS",
+    "MidCap 1 1 1627494 PASS",
+    "High 1 1 881353 PASS",
+    "HighSign 1 1 143744 PASS",
+    "HighCap 1 1 716783 PASS"
+  ],
+  "low.a": [
+    "1 -1 0 740638 PASS",
+    "1 1 0 1237939 PASS",
+    "2 -1 14058911 7093773 PASS",
+    "2 1 2383596 2038926 PASS",
+    "3 -1 0 69926 PASS",
+    "3 1 0 204853 PASS"
+  ],
+  "low.b": [
+    "4 -1 2311234 449907 PASS",
+    "4 1 2662902 330452 PASS",
+    "5 -1 602933 591660 PASS",
+    "5 1 975818 266084 PASS",
+    "6 -1 468262 917358 PASS",
+    "6 1 800852 290909 PASS",
+    "7 -1 321801 618744 PASS",
+    "7 1 282089 185281 PASS",
+    "8 -1 393657 0 PASS",
+    "8 1 622651 0 PASS",
+    "9 -1 0 442 PASS",
+    "9 1 0 32 PASS"
+  ],
+  "low.c": [
+    "10 -1 3218048 2254552 PASS",
+    "10 1 3060077 207518 PASS",
+    "11 -1 0 58640 PASS",
+    "11 1 0 15932 PASS"
+  ],
+  "high.X.1.Freep0": [
+    "X 1 Freep0 1219686 PASS"
+  ],
+  "high.X.1.Freen0": [
+    "X 1 Freen0 117935 PASS"
+  ],
+  "high.X.1.Orderedp0": [
+    "X 1 Orderedp0 450944 PASS"
+  ],
+  "high.X.1.Orderedn0": [
+    "X 1 Orderedn0 164428 PASS"
+  ],
+  "high.X.1.Gapp0": [
+    "X 1 Gapp0 957452 PASS"
+  ],
+  "high.X.1.Gapn0": [
+    "X 1 Gapn0 54806 PASS"
+  ],
+  "high.X.2.Freep0": [
+    "X 2 Freep0 4555145 PASS"
+  ],
+  "high.X.2.Freen0": [
+    "X 2 Freen0 92965 PASS"
+  ],
+  "high.X.2.Orderedp0": [
+    "X 2 Orderedp0 1129927 PASS"
+  ],
+  "high.X.2.Orderedn0": [
+    "X 2 Orderedn0 2289267 PASS"
+  ],
+  "high.X.2.Gapp0": [
+    "X 2 Gapp0 1091228 PASS"
+  ],
+  "high.X.2.Gapn0": [
+    "X 2 Gapn0 64081 PASS"
+  ],
+  "high.X.3.sign": [
+    "X sign 893093 PASS"
+  ],
+  "high.U.1.Freep0": [
+    "U 1 Freep0 1272565 PASS"
+  ],
+  "high.U.1.Freen0": [
+    "U 1 Freen0 3110146 PASS"
+  ],
+  "high.U.1.Orderedp0": [
+    "U 1 Orderedp0 1676097 PASS"
+  ],
+  "high.U.1.Orderedn0": [
+    "U 1 Orderedn0 279986 PASS"
+  ],
+  "high.U.1.Gapp0": [
+    "U 1 Gapp0 7115961 PASS"
+  ],
+  "high.U.1.Gapn0": [
+    "U 1 Gapn0 71479 PASS"
+  ],
+  "high.U.2.Freep0": [
+    "U 2 Freep0 3313456 PASS"
+  ],
+  "high.U.2.Freen0": [
+    "U 2 Freen0 10764563 PASS"
+  ],
+  "high.U.2.Freen375000": [
+    "U 2 Freen375000 15944180 PASS"
+  ],
+  "high.U.2.Freen379000": [
+    "U 2 Freen379000 1354807 PASS"
+  ],
+  "high.U.2.Freen386000": [
+    "U 2 Freen386000 427742 PASS"
+  ],
+  "high.U.2.Orderedp0": [
+    "U 2 Orderedp0 4779862 PASS"
+  ],
+  "high.U.2.Orderedp430000": [
+    "U 2 Orderedp430000 7369431 PASS"
+  ],
+  "high.U.2.Orderedp450000": [
+    "U 2 Orderedp450000 5203771 PASS"
+  ],
+  "high.U.2.Orderedp496000": [
+    "U 2 Orderedp496000 104668 PASS"
+  ],
+  "high.U.2.Orderedn0": [
+    "U 2 Orderedn0 3227335 PASS"
+  ],
+  "high.U.2.Gapp0": [
+    "U 2 Gapp0 6159092 PASS"
+  ],
+  "high.U.2.Gapn0": [
+    "U 2 Gapn0 623217 PASS"
+  ],
+  "high.U.3.sign": [
+    "U sign 5479714 PASS"
+  ],
+  "high.MX.1.Meanp0": [
+    "MX 1 Meanp0 356870 PASS"
+  ],
+  "high.MX.1.Meann0": [
+    "MX 1 Meann0 492419 PASS"
+  ],
+  "high.MX.1.Swappedp0": [
+    "MX 1 Swappedp0 286146 PASS"
+  ],
+  "high.MX.1.Swappedn0": [
+    "MX 1 Swappedn0 82184 PASS"
+  ],
+  "high.MX.2.Meanp0": [
+    "MX 2 Meanp0 688156 PASS"
+  ],
+  "high.MX.2.Meann0": [
+    "MX 2 Meann0 2499167 PASS"
+  ],
+  "high.MX.2.Swappedp0": [
+    "MX 2 Swappedp0 1788867 PASS"
+  ],
+  "high.MX.2.Swappedn0": [
+    "MX 2 Swappedn0 316015 PASS"
+  ],
+  "high.MX.3.sign": [
+    "MX sign 281391 PASS"
+  ],
+  "high.MU.1.Swappedp0": [
+    "MU 1 Swappedp0 169239 PASS"
+  ],
+  "high.MU.1.Swappedn0": [
+    "MU 1 Swappedn0 438725 PASS"
+  ],
+  "high.MU.1.Meanp0": [
+    "MU 1 Meanp0 602326 PASS"
+  ],
+  "high.MU.1.Meann0": [
+    "MU 1 Meann0 84445 PASS"
+  ],
+  "high.MU.2.Swappedp0": [
+    "MU 2 Swappedp0 4035843 PASS"
+  ],
+  "high.MU.2.Swappedn0": [
+    "MU 2 Swappedn0 5988187 PASS"
+  ],
+  "high.MU.2.Meanp0": [
+    "MU 2 Meanp0 950543 PASS"
+  ],
+  "high.MU.2.Meann0": [
+    "MU 2 Meann0 1633199 PASS"
+  ],
+  "high.MU.3.sign": [
+    "MU sign 456049 PASS"
+  ],
+  "aligned.base": [
+    "base rows 27",
+    "aligned base PASS nodes 74091"
+  ],
+  "aligned.rates0": [
+    "checked 532 of 2 pole + 1062 hot",
+    "aligned rates0 PASS nodes 443986"
+  ],
+  "aligned.rates1": [
+    "checked 532 of 2 pole + 1062 hot",
+    "aligned rates1 PASS nodes 459914"
+  ],
+  "aligned.axis": [
+    "aligned axis PASS nodes 119311"
+  ],
+  "aligned.low": [
+    "aligned low PASS nodes 440526"
+  ],
+  "aligned.mid": [
+    "aligned mid PASS nodes 1999965"
+  ],
+  "aligned.high": [
+    "aligned high PASS nodes 1644241"
+  ]
+}
