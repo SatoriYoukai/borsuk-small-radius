@@ -4,19 +4,41 @@ Siyuan Li
 
 For a bounded set in Euclidean four-space write $D>0$ for the diameter,
 $R$ for the minimum enclosing radius and $r=R^2/D^2$.
-Both papers allow infinite and nonclosed sets.
+All three papers allow infinite and nonclosed sets.
 
 | Hypothesis | Diameter of each of at most five parts | Proof | Verification |
 | --- | --- | --- | --- |
-| $r\le 0.31734$ | Strictly below $D$ | [New paper](limit.pdf) and [source](limit.tex) | [Python and Rust instructions](LIMIT.md) |
+| $r\le 0.318$ | Strictly below $D$ | [Choosing a tetrahedral fan](events.pdf) and [source](events.tex) | [Seven interval checks](EVENTS.md) |
+| $r\le 0.31734$ | Strictly below $D$ | [Second paper](limit.pdf) and [source](limit.tex) | [Python and Rust instructions](LIMIT.md) |
 | $r\le 0.3163$ | Strictly below $\sqrt{0.9998}\,D$ | [Earlier paper](main.pdf) and [source](main.tex) | [Rust instructions](#reproduction) |
+
+## Choosing a tetrahedral fan for five-part partitions in four dimensions
+
+At $r=0.318$, a single tetrahedral cone can contain a diameter pair
+even in the equator. The new paper chooses the frame and orientation
+together. A symmetry argument in Section 2 excludes certain closed
+sets of frames on both sides of the equator. Moving points between
+cells then reduces the proof to a comparison of two diameter pairs
+with a common dominant axis.
+
+The argument works for every set meeting the radius condition.
+Section 1 constructs the body of constant width used in the proof
+inside the given ball. No hypothesis about the contact points is
+needed. The paper proves the existence of a uniform contraction
+factor below one without giving a numerical value.
+
+Run `python -B replay_events.py` with Python and Rust installed.
+The [reproduction guide](EVENTS.md) relates the seven programs
+to the proof and lists their expected output. The checks for this
+paper are independent of the earlier verifiers. Build the PDF with
+`tectonic events.tex`.
 
 ## Five-part partitions beyond the tetrahedral cone threshold
 
-In the larger range, a diameter pair can lie in the equator of a
+At $r=0.31734$, a diameter pair can lie in the equator of a
 single cone. Moving one endpoint to a neighbouring cell and comparing
 the two orientations of the fan recovers strict decrease. Compactness
-gives a uniform factor below one, with no explicit value at the new
+gives a uniform factor below one, with no explicit value at this
 endpoint.
 
 The proof is self-contained. It uses [limit.py](limit.py) and
@@ -71,12 +93,14 @@ A successful verification exits normally with this output.
 PASS
 ~~~
 
-### Scope and disclosure for both papers
+## Scope and disclosure
 
 The general four-dimensional Borsuk problem remains unresolved by this
-argument. No priority claim is made.
+work. No priority claim is made.
 
 Siyuan Li set the research goals and acceptance criteria.
 OpenAI Codex with GPT models developed the proofs, wrote the manuscripts
 and verification code, and conducted the internal reviews.
+Google Antigravity with Gemini 4 Neon helped compare a preliminary
+version of the third result with the earlier paper.
 There has been no independent human verification.

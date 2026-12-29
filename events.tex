@@ -1,0 +1,2908 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,mathtools}
+\usepackage{microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Choosing a tetrahedral fan for five-part partitions in four dimensions}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calN}{\mathcal N}
+\DeclareMathOperator{\diam}{diam}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\file}[1]{\texttt{#1}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\title{Choosing a tetrahedral fan for five-part\\partitions in four dimensions}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every bounded set of positive diameter $D$ in Euclidean four-space
+contained in a ball of squared radius $0.318D^2$ can be partitioned
+into at most five sets of strictly smaller diameter.
+We give a frame selection principle for compact sets of diameter at
+most one. A symmetry condition and a disjointness test on four closed
+sets of frames let us choose one orientation of a tetrahedral fan
+that avoids prescribed configurations on both sides of its equator.
+We apply this principle to inequalities on the support function.
+A transfer argument then confines the remaining obstructions to a
+single horizontal axis. The proof includes finite interval calculations
+using integer arithmetic.
+\end{abstract}
+
+\section{The radius condition}
+
+\begin{theorem}\label{main}
+Let $X\subset\R^4$ have diameter $D=\sup_{u,v\in X}|u-v|$ with
+$0<D<\infty$. Suppose some $o\in\R^4$ satisfies
+\[
+ \sup_{u\in X}|u-o|^2\le .318D^2 .
+\]
+Then $X$ is the disjoint union of at most five nonempty sets, each
+of diameter strictly less than $D$.
+\end{theorem}
+
+The hypothesis allows infinite and nonclosed sets. It imposes no
+conditions on the points where a smallest enclosing ball meets the
+closure. Our previous bound by this approach was $.31734$~\cite{fan}.
+Our argument leaves the general four-dimensional Borsuk problem unresolved.
+
+Take $X_0=\overline{(X-o)/D}$, a compact set of diameter one. Throughout
+the proof of Theorem~\ref{main} we use
+\[
+ r=.318,\qquad R=\sqrt r,\qquad d=\tfrac12-r,\qquad
+ p=.38,\qquad B=\tfrac12\sqrt{1+p^2},\qquad H=.045 .
+\]
+Terminating decimals are exact. To see that the radius is attained
+even in full dimension, take the planar points
+\[
+ (R,0),\qquad (R-1/(2R),\ \pm\sqrt{1-1/(4r)})
+\]
+and adjoin the four-dimensional closed ball of radius $.1$ centred at
+zero. Two sides have length one and the remaining side has squared
+length $4-1/r<1$. The small ball adds no longer distance.
+With weights $1-2r,r,r$ the points have mean zero and mean squared
+distance $r+|y|^2$ to every centre $y$.
+
+\paragraph{Why the choice of frame matters.}
+Write $(x,z)\in\R^3\times\R$ for a point in orthonormal coordinates.
+Four cones with a common vertex at zero partition the horizontal space
+up to shared boundaries. Each consists of the vectors minimizing the
+inner product with one of four labels at the vertices of a regular
+tetrahedron. Even at height zero, a closed cone can contain two points
+at distance one. For instance, put
+$u=[2(1+1/\sqrt3)]^{-1/2}<R$.
+The two horizontal vectors $(0,0,-u)$ and $(-u,-u,u)/\sqrt3$ have
+distance one and all their pairwise coordinate sums are nonpositive.
+Thus the four cones alone give no strict bound at this radius.
+
+We enlarge $X_0$ within its ball to a body $K$ of constant width
+one. We use the fifth set to make room for moving points between cells.
+If a cover by five compact sets of diameter less than one fails,
+the transfers leave a unit pair on each side of the equator.
+Each endpoint has a unit-distance witness sharing a cell with it,
+and in certain cases further witnesses constrained by the transfers.
+Such a pair is called a \emph{conflict}. Using constant width and
+tilted strip bounds, we show that conflicts with a dominant coordinate
+along one of two controlled axes force large support values
+in particular directions.
+
+The frame choice in~\cite{fan} used a completion of constant width
+and equal support values at two tilts of the third axis. We keep the
+completion and use the symmetry of the frame space
+to exclude the problematic support configurations before making any
+transfers. The key is to balance the distances to two closed sets of
+frames. The selected fan works on both sides. We then compare the
+two conflicts on the third axis and rule them out. The finite tests
+in the proof use only the seven verification files described in
+\file{EVENTS.md}.
+
+\begin{lemma}\label{widthone}
+There exists a compact convex body $K$ of constant width one with
+$X_0\subset K\subset\overline B(0,R)$.
+\end{lemma}
+
+\begin{proof}
+Adjoin $\overline B(0,1-R)$ to $X_0$. This preserves diameter one,
+since $1/2<R<1$. A union of a chain of diameter-one extensions has
+diameter one, so by Zorn's lemma there is a maximal extension $K$.
+The inner ball forces $|Y|\le R$ for each $Y\in K$, by considering
+the point of the inner ball farthest from $Y$. Maximality gives
+$K=\bigcap_{Y\in K}\overline B(Y,1)$, a compact convex body.
+
+Fix a unit outer normal $v$ at $X\in K$ and put
+$U=\{X-Y:Y\in K,\ |X-Y|=1\}$. This set is compact and nonempty,
+as otherwise $X$ would be interior. For $u=X-Y\in U$ one has
+$-X\cdot u\le(R^2-1-|X|^2)/2<0$ by expanding $|X-u|^2$.
+Thus the cone generated by $U$ is closed, since the compact convex
+hull of $U$ stays away from zero. If $v$ were outside this cone,
+separation and then adding a sufficiently small multiple of $-X$
+would give a vector $w$ with $v\cdot w>0$ and $u\cdot w<0$
+for all $u\in U$. For all sufficiently small $t>0$ we would have
+$X+tw\in K$. Indeed the derivative at zero of $|X+tw-Y|^2$ is
+uniformly negative near the active centres, and there is uniform
+slack on the remaining compact set of centres. This contradicts
+support in direction $v$.
+
+Write $v=u_0/|u_0|$ for $u_0$ in the convex hull of $U$.
+For $Y\in K$ and $u\in U$ we have $|X-u-Y|\le1$, so
+$2u\cdot(X-Y)\ge|X-Y|^2$. Average and use $|u_0|\le1$ to get
+the same inequality with $v$ in place of $u$. Hence $X-v\in K$
+by the intersection formula. The two points $X,X-v$ realize width
+one in direction $v$.
+\end{proof}
+
+\section{Choosing the frame by closed events}\label{frame}
+
+For now let $K\subset\R^4$ be any nonempty compact set of diameter at
+most one, and let $p\ge0$. An orthonormal frame $E=(n,e_1,e_2,e_3)$
+gives height $z$ along $n$ and horizontal coordinates $x$ along
+$e_1,e_2,e_3$. Write $Z$ for the closed subset of $O(4)$ where
+every point of $K$ satisfies
+\begin{equation}\label{bounds}
+ |z|\le\tfrac12,\qquad
+ \max(|x_1|,|x_2|)+p|z|\le B=\tfrac12\sqrt{1+p^2}.
+\end{equation}
+The labels for orientation $\theta=\pm1$ are the four members of
+$\Sg_\theta=\{q\in\{\pm1\}^3:q_1q_2q_3=\theta\}$.
+The height sign $\eps=\pm1$ specifies a side. Consider frame changes
+\[
+ E'=(s_0n,s_1e_{\pi(1)},s_2e_{\pi(2)},s_3e_3),\qquad
+ \chi=s_1s_2s_3 ,
+\]
+where the signs are independent and $\pi$ permutes the first two
+horizontal axes, fixing the third.
+
+\begin{lemma}\label{events}
+For each $(\theta,\eps)$ let $A_{\theta,\eps}\subset Z$ be closed.
+Suppose
+\[
+ E'\in A_{\theta,\eps}\ \Longleftrightarrow\
+ E\in A_{\chi\theta,s_0\eps},\qquad
+ A_{\theta,\eps}\cap A_{-\theta,-\eps}=\varnothing .
+\]
+There are a frame $E\in Z$ and one $\theta$ with
+$E\notin A_{\theta,+}\cup A_{\theta,-}$.
+\end{lemma}
+
+\begin{proof}
+For $u\in\R^4$ let $L(u)=\max_{Y\in K} u\cdot Y$. Then
+\begin{equation}\label{width}
+ L(u)+L(-u)\le |u|.
+\end{equation}
+Consequently the continuous odd function
+$f(u)=(L(u)-|u|/2)_+-(L(-u)-|u|/2)_+$ vanishes exactly when
+both supports are at most $|u|/2$, where $t_+=\max(t,0)$.
+
+Put $U_\eps=A_{+,\eps}\cup A_{-,\eps}$ and
+$C(E)=\dist(E,U_+)-\dist(E,U_-)$. Both sets are closed in $O(4)$.
+Use the Frobenius norm on matrices, setting the distance to an empty
+set equal to $9$. Each frame change is an isometry taking $U_\eps$
+to $U_{s_0\eps}$, so $C(E')=s_0 C(E)$. For $i=1,2$ set
+\[
+ M_i=f(pn+e_i)+f(pn-e_i),\qquad
+ D_i=f(pn+e_i)-f(pn-e_i).
+\]
+Consider the continuous map on $O(4)$ given by
+\[
+ F=(f(n),M_1+M_2,C,D_1,D_2,M_1-M_2).
+\]
+We recall the parity argument of~\cite{fan} with this choice of $F$.
+Independent column sign changes and exchange of $e_1,e_2$ generate
+a free action of a group $G$ of order 32. The first three outputs
+change sign just under reversal of $n$, the next two transform as
+the signed pair of axes, and the last changes sign under reversal
+of $n$ and under exchange. This follows from oddness and the rule for $C$. For fixed
+orthonormal $a_1,\ldots,a_4$ the same action on outputs makes
+\[
+ F_0=\big(n\cdot a_1,n\cdot a_2,n\cdot a_3,e_1\cdot a_3,e_2\cdot a_3,
+ (n\cdot a_4)((e_1\cdot a_1)^2-(e_2\cdot a_1)^2)\big)
+\]
+equivariant. Its zeros form one orbit. Successively $n=\pm a_4$,
+$e_3=\pm a_3$ and $e_1,e_2$ bisect the first two axes. These zeros
+are transverse. Rotate $n$ towards the other three columns, then
+$e_1,e_2$ towards $e_3$, then rotate in the $e_1,e_2$ plane.
+The derivative in these six directions is block triangular with
+invertible first two diagonal blocks and last entry $\pm2$.
+
+If $F$ never vanished, a uniform smooth approximation averaged
+equivariantly over $G$ would still have no zero. Join $F_0$ to this
+map linearly. Choose finitely many smooth nonnegative functions
+$\psi_j$ whose positive sets cover $O(4)$, each support disjoint
+from its nonidentity translates. They exist by freeness and
+compactness. Writing the action on the left, perturb the homotopy
+at frame $E$ and time $t$ by
+\[
+ t(1-t)\sum_{j}\sum_{\sigma\in G}\psi_j(\sigma^{-1}E)\,\sigma b_j,
+ \qquad b_j\in\R^6 .
+\]
+The perturbation is equivariant. In the interior, differentiation
+in one $b_j$ with $\psi_j(E)>0$ is onto. Thus the total zero set
+is smooth, with transverse end faces. By Sard's theorem a regular
+value of its interior projection to parameter space gives a
+homotopy transverse to zero, since parameter derivatives can then
+be cancelled by frame and time derivatives. Its zero set modulo $G$
+is a compact one-manifold with exactly one boundary point, impossible.
+
+At a zero, $f(n)=f(pn\pm e_i)=0$ for $i=1,2$. Hence $E\in Z$.
+Since $C=0$, membership in the closed sets $U_+$ and $U_-$ agrees.
+If neither occurs we are done. Otherwise choose $\tau$ with
+$E\in A_{\tau,+}$. The disjointness hypothesis forces
+$E\notin A_{-\tau,-}$, then $E\in A_{\tau,-}$, and hence
+$E\notin A_{-\tau,+}$. Take $\theta=-\tau$.
+\end{proof}
+
+\paragraph{The events for our fan.}
+Write $\ell(q,t)=\max_{(x,z)\in K}(q\cdot x+tz)$ in the given frame.
+Call $X=(x,z)$ positive if $\theta x_1x_2x_3\ge0$ and negative
+otherwise. Write $a\ge b\ge c$ for the ordered absolute values of
+the coordinates of $x$, and $i\ge j\ge k$ for those of the horizontal
+part of $Y$. A dominant axis is one attaining the largest absolute
+value. A strong label on side $\eps$ means a $q\in\Sg_\theta$ with
+$\ell(q,-\eps)\ge1.001$.
+
+\begin{corollary}\label{avoid}
+One can choose $E\in Z$ and a single $\theta$ for which neither
+of the following configurations occurs on either side $\eps$.
+\begin{enumerate}
+\item Three distinct labels are strong.
+\item For some $m\in\{1,2,3\}$ and sign $\sigma$, the two labels with
+$q_m=-\sigma$ are strong. There are points
+$X=(x,\eps h), Y=(y,\eps g)$ in $K$, with $h,g\ge0$, such that
+\[
+ x_m=\sigma a,\qquad y_m=-\sigma i,\qquad \theta x_1x_2x_3\ge0,
+\]
+and
+\begin{equation}\label{avoid:sum}
+ a+i+.21(c+\delta k)+.55(h+g)\ge1.16044,\qquad
+ \delta=\begin{cases}-1&\text{if $Y$ is positive},\\
+                        1&\text{if $Y$ is negative}.\end{cases}
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Take $A_{\theta,\eps}$ to be the union of the two events. They are
+closed because the support values and ordered magnitudes are continuous,
+the inequalities are weak, and the points range over a compact set.
+In \eqref{avoid:sum} the term $\delta k$ is continuous, since $k=0$
+at a change of sign. The transformation rule in Lemma~\ref{events}
+follows by permuting and signing the horizontal coordinates and
+labels together, and reversing height when $s_0=-1$.
+
+Suppose there is also an event for $(-\theta,-\eps)$ at this frame.
+Its strong labels, multiplied by $-1$, are disjoint from those for
+$(\theta,\eps)$, since otherwise a vector of length two would give
+opposite supports adding to at least $2.002$ in \eqref{width}.
+Both sets have size at least two. They must be complementary pairs in
+$\Sg_\theta$, so both events have the second form.
+Two distinct labels of the same orientation agree in exactly one
+position. Hence both events use the same $m,\sigma$, since the
+complementary pair has $q_m=\sigma$ before negating back.
+
+Denote the points in the second event by $X'=(x',-\eps h')$ and
+$Y'=(y',-\eps g')$, using primes also for their ordered magnitudes.
+Choose $v\in\Sg_{-\theta}$ agreeing with $x'$ wherever nonzero,
+with $v_m=\sigma$. Such a sign completion exists even if $a'=0$,
+when all three horizontal coordinates vanish. There is an index
+$l\ne m$ such that $-v_ly_l\ge\delta k$. For $\delta=-1$,
+choose $|y_l|=k$ off the dominant axis. For $\delta=1$ the sign
+vector of $y$ belongs to $\Sg_{-\theta}$ and differs from $v$ at
+$m$ and one other index $l$, which gives $-v_ly_l=|y_l|$.
+Thus
+\begin{align*}
+ (a'+.21c'+.55h')+(i+.21\delta k+.55g)
+ &\le \sigma(x'_m-y_m)+.21v_l(x'_l-y_l)+.55(h'+g)\\
+ &\le \sqrt{1+.21^2+.55^2}.
+\end{align*}
+The last inequality uses $|X'-Y|\le1$. Exchange the two events to
+obtain the analogous bound using $X,Y'$ instead of $X',Y$.
+Adding the two inequalities contradicts \eqref{avoid:sum} for the
+two events, since $1.16044^2=1.3466209936>1.3466$.
+Now apply Lemma~\ref{events}.
+\end{proof}
+
+From now on use the body $K$ in Lemma~\ref{widthone} and $p=.38$.
+Fix the frame and orientation of Corollary~\ref{avoid}. Thus
+$|X|^2\le r$ for every $X\in K$, in addition to \eqref{bounds}.
+We call axes 1 and 2 \emph{controlled}. For each controlled axis $l$,
+the two opposite supports in any direction $\pm e_l+\eps pn$
+are at most $B$ by \eqref{bounds} and add to $2B$ by constant width.
+In particular both are $B$. The corresponding support points differ
+by the unit vector in this direction, by equality in Cauchy--Schwarz.
+No condition of equal tilted supports on the third axis is used.
+
+\section{Cells and their witnesses}\label{cells}
+
+For a label $s\in\Sg_\theta$ define
+\[
+ T_s=\{x:s_jx_j+s_lx_l\le0\ (j<l)\},\qquad
+ K_s=\{(x,z)\in K:x\in T_s\}.
+\]
+Write $\pi_j(s)$ for the label obtained by keeping the $j$th
+sign and reversing the other two. Thus $x\in T_s$ if and only if
+$s\cdot x$ is minimal among the four labels. The four compact cells
+$K_s$ cover $K$, with all labels retained in ties. A label $v$ is
+\emph{compatible} with $x$ if $v_jx_j\ge0$ for every $j$.
+
+A witness for $X$ in a particular cell is a point of that cell at
+distance one from $X$. For $X=(x,\eps h)$ with $h\ge H$, an
+\emph{original witness} is a witness in a cell containing $X$ whose
+height multiplied by $\eps$ is at most $-H$.
+For any $X=(x,z)$ put $h=|z|$, $\rho_X=|x|$ and
+$\delta_X=r-|X|^2$. For any $X,Y\in K$ we have
+\begin{equation}\label{dot}
+ -X\cdot Y\le d+(\delta_X+\delta_Y)/2,
+ \qquad\text{with equality exactly when } |X-Y|=1.
+\end{equation}
+
+\begin{lemma}\label{projection}
+If $X\in K_s$, put $m_X=|\operatorname{proj}_{T_s}(-x)|^2$
+and $q_X=\rho_X^2-m_X$. With $\sigma=1$ for positive points and
+$\sigma=-1$ for negative points,
+\[
+ m_X=\psi(a-b,\sigma c),\qquad
+ \psi(D,C)=
+ \begin{cases}
+ (D+C)_+^2/3 & D\ge2C,\\
+ D^2/2+C^2 & D<2C.
+ \end{cases}
+\]
+These numbers do not depend on the choice in a tie.
+We have $m_X\le q_X/2$ and
+$q_X\ge(a+b)^2/2+(a-b-2c)_+^2/6$, with equality in the latter
+bound for a positive point.
+\end{lemma}
+
+\begin{proof}
+Permute and sign the coordinates along with their labels, for this
+calculation only, to put $x=(a,b,\sigma c)$ and $s=(-1,-1,1)$.
+Indeed, at most one product $s_jx_j$ can be positive, and then its
+magnitude is minimal. When all coordinates are nonzero the product
+of the three signed coordinates determines whether there is such a
+positive term. When one vanishes, put a zero last and use the label
+to choose the signs on the zero coordinates.
+
+The cone is generated by $(1,1,1),(1,-1,-1),(-1,1,-1)$, as follows
+by solving for the coefficients. For $a-b\ge2\sigma c$ the projection
+is $(a-b+\sigma c)_+(-1,1,-1)/3$. In the other case $\sigma=1$ and
+the projection is $(-(a-b)/2,(a-b)/2,-c)$. In each case it belongs
+to the cone, with residual orthogonal to the projection and having
+nonpositive scalar products with the generators. This proves the
+formula. For $y\in T_s$ one has $-x\cdot y\le\sqrt{m_X}|y|$.
+For a negative point one can use the signed upper bound
+$(a-b-c)|y|/\sqrt3$ even if $a-b-c<0$, since each generator contributes
+at most $a-b-c$ and their nonnegative coefficients sum to at least
+$|y|/\sqrt3$.
+
+The positive case maximizes $m_X$ for fixed $a,b,c$. Put $D=a-b$.
+When $D\ge2c$, $(D+c)^2\le a^2$, and otherwise
+$\rho_X^2-3\psi(D,c)=2(b^2-c^2)+2bD-D^2/2\ge0$.
+Hence $3m_X\le\rho_X^2$. Finally,
+$\rho_X^2-\psi(D,c)=(a+b)^2/2+(D-2c)_+^2/6$.
+\end{proof}
+
+\paragraph{Height bounds.}
+Suppose a witness for $X$ in its own cell has absolute height $t$.
+Writing $m=m_X$, $q=q_X$ and $\rho=\rho_X$, we obtain
+\[
+ d\le ht+\sqrt{m(r-t^2)}\le R\sqrt{h^2+m},\qquad
+ 1\le q+(\sqrt{h^2+m}+R)^2
+\]
+by \eqref{dot} and expansion of the squared distance. Thus
+\begin{align}
+ (a+b)^2/2+(a-b-2c)_+^2/6&\le q\le Q_0=r-d^2/r,\qquad m\le q/2,
+ \label{basic}\\
+ h^2&\ge\max\{d^2/r-m,\ 1+r-\rho^2-2R\sqrt{1-q}\}.\label{height}
+\end{align}
+Here $\sqrt{1-q}>R$. Put $s_*=\sqrt{r-.25}$. If
+$\sqrt m\le d s_*/r$, then
+\begin{equation}\label{cap}
+ h\ge 2d-2s_*\sqrt m.
+\end{equation}
+Indeed $t=0$ is then impossible and
+$(d-\sqrt{m(r-t^2)})/t$ is nonincreasing on $(0,.5]$,
+since its derivative has the sign of $r\sqrt m/\sqrt{r-t^2}-d$.
+
+For a negative point with $a<b+c$, the signed estimate gives
+\begin{equation}\label{negative}
+ h\ge\min\{.75-r,\ 2d+2s_*(b+c-a)/\sqrt3\}.
+\end{equation}
+In fact, if the horizontal length of the witness is $l$, then
+$1\le r+t^2+2ht+l^2-2(b+c-a)l/\sqrt3$.
+The right side is convex in $l$ and at $0,\sqrt{r-t^2}$ is
+nondecreasing in $t$. Evaluating at $t=.5$ gives the bound.
+
+\paragraph{A witness in a prescribed cell.}
+Let $Z=(y,w)\in K_s$ be a witness for $X$, which may belong to
+another cell. For any signed horizontal unit coordinate vector $e$
+on a controlled axis and $\lambda\ge0$, we have
+\begin{equation}\label{dual}
+ d+\delta_X/2\le\lambda B+R
+ \sqrt{|\operatorname{proj}_{T_s}(-x+\lambda e)|^2+(h-p\lambda)_+^2}.
+\end{equation}
+Use \eqref{dot}, extract $\lambda(-e\cdot y+p|w|)\le\lambda B$
+from $-x\cdot y+h|w|$ and apply Cauchy--Schwarz after projection.
+If $x$ is nonnegative and the only positive entry of $s$ is at a
+controlled axis $j$, put $u=x_j$ and let $\Delta$ be the absolute
+difference of the other two coordinates of $x$. Then
+\begin{equation}\label{strip}
+ d+\delta_X/2\le \lambda B+R
+ \sqrt{(u-\lambda)_+^2+\Delta^2/2+(h-p\lambda)_+^2}.
+\end{equation}
+Indeed the two other coordinates of $y$ have nonnegative sum,
+so their mean contributes at most zero to $-x\cdot y$.
+Use $-uy_j\le u|y_j|$ before extracting
+$\lambda(|y_j|+p|w|)\le\lambda B$. The remaining coefficient
+of $|y_j|$ can be bounded by $(u-\lambda)_+$ for every $\lambda$.
+
+\paragraph{Interval conventions.}
+The finite tests below enclose real variables by closed intervals
+with integer endpoints in the indicated scale. Splitting an interval
+retains the split point in both children. Bounds used to reject
+a box must hold throughout it, so a sufficient condition for rejection
+can be skipped when its hypotheses are uncertain. Lower and upper
+bounds are rounded outwards. A square root can be bounded below by
+its integer floor in the required scale and above by that floor plus
+one. Each exhaustive test must finish with no unresolved box.
+Python uses arbitrary precision integers with assertions enabled,
+and the Rust programs must be compiled with overflow checks.
+
+\section{Transfers and the fifth part}\label{trans}
+
+Fix a side $\eps$. Let $W$ consist of the points $X=(x,\eps h)$
+with $h\ge H$ and an original witness. This set is compact by
+projection of closed subsets of $K^2$ and finite union over the
+cells. A transfer to $t$ assigns a point to the part being built
+from $K_t$. For $X\in W$ we call $(s,j)$ an $\calA$ choice if
+$s\in\Sg_\theta$, $j\in\{1,2,3\}$ and, with $\eta=10^{-8}$,
+\begin{equation}\label{trans:choice}
+ s_lx_l>-\eta\quad(1\le l\le3),\qquad |x_j|<b+\eta,\qquad
+ (j\ne3\ \text{or}\ b<.30),
+\end{equation}
+and at least one row of the following table holds.
+\begin{equation}\label{trans:rows}
+ \begin{array}{cc}
+ h<.20 & b-c<.026\\
+ h<.34 & b-c<.010\\
+ \text{any height} & b-c<.002\\
+ |x_3|>b & b-c<.05\\
+ h<.16,\ j\ne3 & c>.27
+ \end{array}
+\end{equation}
+The target label is $t=\pi_j(s)$. We call $j$ the retained axis.
+The label $s$ prescribes signs for the transfer and need not label
+a cell containing $X$. We allow one more choice, with the same
+target rule. When $h<.16$, $c>.27$ and $j$ is controlled, we
+require only $s_lx_l>-\eta$ for all $l$. Thus $j$ may even be the
+unique dominant axis. Call a choice \emph{enlarged} if it uses this
+permission with $|x_j|\ge b+\eta$.
+
+\begin{proposition}\label{conflicts}
+If $K$ has no cover by at most five compact sets of diameter less
+than one, then on each side $\eps$ there are two points of $W$
+at distance one, called a \emph{conflict}, with the following
+properties at each endpoint $X$.
+\begin{enumerate}
+\item[(i)] $X$ has an original witness. If $a-b\ge2c$, then
+$b\le1.10h$, with $b\le1.09h$ when $h\le.081$.
+\item[(ii)] If $X$ is positive with $c>.27$ and $h<.16$, then for
+each compatible label $s$ and each controlled axis $j$ there is
+a witness in $K_{\pi_j(s)}$, including when $|x_j|=a>b$.
+\item[(iii)] For each $\calA$ choice $(s,j)$ satisfying
+\eqref{trans:choice} and at least one of the first three rows of
+\eqref{trans:rows}, there is either a witness in $K_{\pi_j(s)}$
+or a replacement as follows.
+
+A replacement requires that $X$ have a unique dominant axis $i$,
+that $i$ be controlled and distinct from $j$, and that $c\le.27$
+or $h\ge.16$. Write $w$ for $s$ with entries $i,j$ reversed.
+The replacement is a point $V=(v,-\eps g)\in K$ with
+\begin{equation}\label{trans:replacement}
+ \begin{gathered}
+ |V-X|=1,\quad \operatorname{sgn}v=w,\quad
+ .12\le g\le.212,\qquad (w,-\eps)\cdot V>1.06,\\
+ .300\le|v_l|\le.336\quad (1\le l\le 3),\\
+ \max_l|v_l|-\min_l|v_l|\le.016,\qquad
+ |v_i|=\min(|v_1|,|v_2|).
+ \end{gathered}
+\end{equation}
+\end{enumerate}
+No height is prescribed for the witnesses in the target cells.
+The two endpoints need not share a cell.
+\end{proposition}
+
+To prove this, multiply the first horizontal coordinate and the
+corresponding label entry by $\theta$, and all heights by $\eps$.
+These changes preserve \eqref{bounds}, commute on labels with
+$\pi_j$ and reduce the proof to $\theta=\eps=1$.
+Write $B_0=.534884>B$. We first find a region $\calN$ near
+the diagonal directions of the horizontal cones. Its points will
+be transferred by a separate rule. This has two effects. It
+removes certain original witnesses and thereby gives (i).
+It can also obstruct a transfer, in which case we will obtain
+\eqref{trans:replacement}.
+
+\subsection{The region near the diagonal directions}
+For $V=(v,z)$ write $g=|z|$, let $\alpha\ge\beta\ge\gamma$
+be its ordered horizontal magnitudes and put $\xi=\alpha-\gamma$.
+Let $\calN^0$ consist of the points of $K$ with $v_1v_2v_3>0$
+satisfying
+\begin{equation}\label{trans:near}
+ \begin{gathered}
+ g\le.173,\qquad \gamma\ge.309,\quad
+ \alpha\le.336,\quad\xi\le.016,\\
+ \big(g\le H,\quad\gamma^2\ge d^2/r-g^2-.000128\big)
+ \quad\text{or}\\
+ \left(g\ge H,\quad
+ \gamma^2\ge\frac{(d-Hg)^2}{r-H^2}-.000128\right).
+ \end{gathered}
+\end{equation}
+We enlarge this region on the lower side only. Let $\calN^1$
+consist of the points $V=(v,-g)\in K$ with $v_1v_2v_3>0$
+satisfying the following inequalities.
+\begin{align}
+ &.12\le g\le.212,\quad \gamma\ge.300,\quad\alpha\le.336,\quad
+ \xi\le.016,\quad 3\gamma+g\ge1.0601,\label{trans:ext}\\
+ &(\beta^2+g^2)(r-2\cdot.2^2)\le(d-.4\xi)^2,\label{trans:extM}\\
+ &\beta(B_0-pt)+gt+.2\xi+10^{-6}\le d+J\gamma
+       \qquad ((t,J)\in\mathcal T),\label{trans:extJ}\\
+ &R\sqrt{(\beta+\xi)^2/3+g^2}
+ +.05(\alpha+(\beta+\xi)/3)+2\cdot10^{-6}\le d,\label{trans:extA}
+\end{align}
+where $\mathcal T=\{(0,0),(.211,0),(.25,.014),(.422,.08)\}$.
+Both sets are compact since the $v_l$ stay away from zero. Put
+\[
+ \calN=\calN^0\cup\calN^1,\qquad K'=K\setminus\operatorname{int}_K\calN .
+\]
+Let $W'$ consist of those $X\in W\cap K'$ having an original
+witness in $K'$. This is again a compact set by projection.
+
+\begin{lemma}\label{trans:separate}
+Every unit pair in a common cell has an endpoint in $\calN\cup W'$.
+Every point of $W'$ satisfies (i).
+\end{lemma}
+\begin{proof}
+For a unit pair $-X\cdot Y\ge d$ by \eqref{dot}. In a common cell
+the horizontal contribution is at most $|x||y|/\sqrt3$ by the cone
+projection formula. If both absolute heights are at least $H$, the
+points must be on opposite sides since $(r-H^2)/\sqrt3-H^2<d$.
+In that case the upper point belongs to $W'$ if both lie in $K'$.
+
+First suppose one absolute height is $t\le H$ and the other is $l$.
+Then
+\[
+ d\le \sqrt{(r-t^2)(r-l^2)/3}+tl .
+\]
+For $l\ge.173$ the right side increases in $t$ up to $H$ and
+at $t=H$ decreases in $l$, by differentiation. Its value at
+$(H,.173)$ is below $d$. Thus $l<.173$, and both horizontal
+vectors are nonzero. For either endpoint put $\mu=\sqrt m/\rho$,
+using its projection in the common cell. Applying the projection
+bound at that endpoint gives
+\[
+ d\le\mu\sqrt{(r-t^2)(r-l^2)}+tl
+ \le R\sqrt{\mu^2(r-t^2)+t^2},\qquad
+ \mu^2\ge\frac{d^2/r-H^2}{r-H^2}>.3232 .
+\]
+Write $u=b/a$, $w=c/a$ at either endpoint. Hence either $u<.13$
+or the endpoint is positive and $w>.954$. Indeed for $u\ge.13$
+the negative case gives at most $.87^2/3$. In the positive case
+$\mu^2$ is nonincreasing in $u$ and nondecreasing in $w$ by the
+two branches of the projection formula. If $u\ge.13$ and $w\le.954$
+we may bound it by its value at the diagonal point with both
+arguments equal to $\min(u,.954)$. On the diagonal its value is
+\[
+ \begin{cases}
+ 1/(3(1+2u^2)),& u\le1/3,\\
+ (1-2u+3u^2)/(2+4u^2),& u\ge1/3 .
+ \end{cases}
+\]
+It decreases up to $1/2$ and then increases. The values at $.13$
+and $.954$ are both below $.3232$.
+
+If both points had $u<.13$, coincident dominant axes would have
+matching signs by the common cell inequalities. For either
+coincident or distinct axes the negative dot product would be at
+most $(2\cdot.13+.13^2)r+.173H<d$. Thus some endpoint $V$ is
+positive with $\gamma>.954\alpha$. This gives
+$\alpha\le R/\sqrt{1+2(.954)^2}<.336$, $\xi<.016$ and
+$m=\gamma^2+(\alpha-\beta)^2/2$. If $g\le H$ then
+$m\ge d^2/r-g^2$ by \eqref{height}.
+Otherwise the other absolute height is $t\le H$ and
+$\sqrt m\ge(d-tg)/\sqrt{r-t^2}$, decreasing in $t$ since
+$dt-rg<0$. Thus $\gamma^2\ge(d-Hg)^2/(r-H^2)-.000128$.
+Both bounds give $\gamma>.309$, so $V\in\calN^0$.
+This proves the first assertion since $K\setminus K'\subset\calN$.
+
+To prove (i) consider $X\in W$ with $a-b\ge2c$ under either
+hypothesis in the table. We show that \emph{every} original witness
+belongs to $\operatorname{int}_K\calN$.
+\[
+ \begin{array}{ccc}
+ \toprule
+ h & b & D\\
+ \midrule
+ h\ge H & b\ge1.10h & 3.42\\
+ H\le h\le.081 & b\ge1.09h & 3.3762\\
+ \bottomrule
+ \end{array}
+\]
+Normalize the common cell as in Lemma~\ref{projection}, writing
+\[
+ X=(a,b,\sigma c,h),\qquad V=(-u,v',-w,-g),\qquad v',w\ge u,
+ \qquad L=a-b+\sigma c ,
+\]
+where $\sigma=1$ for positive $X$ and $-1$ otherwise. This
+permutation and even sign change is used only for ball and cone
+bounds. Here $0\le L\le a$, $m=L^2/3$ and
+$L^2+2b^2+h^2\le r$, since for $\sigma=1$ we have
+$|x|^2-L^2-2b^2=2(a-b)(b-c)$.
+With $q(g)=\sqrt{(r-g^2)/3}$ we obtain
+\[
+ d\le -X\cdot V\le Lq(g)+hg\le R\sqrt{L^2/3+h^2},
+ \qquad b^2-h^2\le k=(r-3d^2/r)/2 .
+\]
+In the first row $h^2\le k/.21<.115^2$, so in either row
+$c\le b\le\sqrt{h^2+k}<.127$.
+The bound $d\le(a-b)u+(c+h)R$ forces $u>0$. Thus $V$ has
+positive horizontal product and $\gamma=u$. Now
+$u+v'+w\le3q(g)$ and $L\le A(h)=\sqrt{r-Dh^2}$.
+Writing $f=A(h)q(g)+hg$, we have
+\[
+ d\le Lu+c(v'+w-2u)+hg\le f-(A(h)-3c)(q(g)-u).
+\]
+The denominator below is positive since $A(h)\ge A(.115)>.52$
+and $\sqrt{h^2+k}<.127$. Thus, using Cauchy's inequality for $f$,
+\begin{equation}\label{trans:range}
+ 0\le q(g)-u\le\frac{f-d}{A(h)-3\sqrt{h^2+k}},
+ \qquad f\le\sqrt{r\big(r/3-(1/3-1/D)g^2\big)} .
+\end{equation}
+In the first row the last bound at $g=.212$ is below $d$.
+In the second, for $g\ge.212$ the function $f$ increases in $h$
+up to $.081$ and at that height decreases in $g$, as seen from
+the derivatives $g-Dhq/A$ and $h-Ag/(3q)$.
+At $(.081,.212)$ it is below $.18127$. Hence $H\le g<.212$.
+
+Given an upper bound $e$ on $q(g)-u$, we have
+\begin{equation}\label{trans:range2}
+ \gamma\ge q(g)-e,\quad \alpha\le q(g)+2e,\quad
+ \beta\le q(g)+e/2,\quad \xi\le3e ,
+\end{equation}
+using $v',w\ge u$ and $u+v'+w\le3q(g)$.
+The check \texttt{near} of \file{fifth.py}, detailed below,
+uses \eqref{trans:range}--\eqref{trans:range2} to give
+$\alpha<.336$, $\gamma>.300$, $\xi<.016$ and the following bounds.
+For $H\le g\le.12$ we have $\gamma>.309$ and
+$\gamma^2>(d-Hg)^2/(r-H^2)-.000128$. These place the witness
+in the relative interior of $\calN^0$. At $g=H$ both inequalities
+on $\gamma^2$ in \eqref{trans:near} are strict, since
+$(d-H^2)^2/(r-H^2)\ge d^2/r-H^2$.
+For $.12<g<.212$ the check gives strict inequalities throughout
+\eqref{trans:ext}--\eqref{trans:extA}, placing the witness in the
+relative interior of $\calN^1$. This proves the claim and excludes
+both rows of the table for points of $W'$.
+\end{proof}
+\subsection{Points assigned to the fifth part}
+
+Let $\calN_5=\{V\in\calN:z\ge.14\}$. For $V\in\calN$ with
+$z\le.14$, retain an axis $i$ minimizing $|v_i|$ among the two
+controlled axes, and transfer $V$ to $t=\pi_i(\operatorname{sgn}v)$,
+using the componentwise sign vector. Write $\calN_t$ for the set
+assigned to $t$. Both minimizers are allowed in a tie. All these
+sets are compact, with overlaps allowed also at $z=.14$.
+
+To remove any points of $K_t$ at unit distance from $\calN_t$,
+define $Q$ to consist of all points
+of $K$ that after an even change of horizontal signs and possibly
+interchanging the two controlled axes have the form
+\begin{equation}\label{trans:Q}
+ \begin{gathered}
+ Y=(-u,y_2,y_3,h),\qquad h\ge t_0,\qquad 0\le u\le U,\\
+ |y_2-y_3|/2\le M,\qquad |y_2+y_3|/2\le J ,
+ \end{gathered}
+\end{equation}
+for either row of the table.
+\[
+ \begin{array}{ccccc}
+ \toprule
+ & t_0 & U & M & J\\
+ \midrule
+ \text{low} & .211 & .455 & .20 & .007\\
+ \text{high} & .25 & .44 & .21 & .04\\
+ \bottomrule
+ \end{array}
+\]
+This finite union of closed subsets of $K$ is compact.
+
+\begin{lemma}\label{trans:fifth}
+If $V\in\calN_t$ and $Y\in K_t$ form a unit pair, then $Y\in Q$.
+There is no unit pair within $Q\cup\calN_5$ or between this union
+and $W$.
+\end{lemma}
+\begin{proof}
+For the first assertion make $v$ positive in all coordinates and
+put its retained axis first. The target label is now $(1,-1,-1)$.
+Write $Y=(-u,y_2,y_3,z_Y)$ and $h=|z_Y|$. Since $y_2+y_3\ge0$,
+at most one summand is negative, with magnitude at most
+$M_0=\sqrt{(r-u^2-h^2)/2}<.4$. As $v_1\le\beta$,
+\[
+ d\le -V\cdot Y\le
+ \beta\max(u,0)+\xi M_0-\gamma(y_2+y_3)-zz_Y .
+\]
+This forces $u>0$, and $u\le B_0-ph$. In particular,
+$d-.4\xi\le\beta u+gh$ and $|y_2-y_3|/2\le M_0$.
+
+\emph{Case $V\in\calN^0$.}
+Put $f(t)=\beta(B_0-pt)+gt+.4\xi$. The check \texttt{near} of
+\file{base.py}, detailed below, gives
+\begin{equation}\label{trans:nearcheck}
+ \begin{gathered}
+ f(0),f(.27)<d,\quad f(.5)<d+.04\gamma,\quad
+ (\beta^2+g^2)(r-2\cdot.18^2)<(d-.4\xi)^2,\\
+ g\le.14\ \Longrightarrow\ f(.5)-.22\xi<d,\qquad
+ g\ge.14\ \Longrightarrow\ \alpha\le.322,\ \beta\le.318 .
+ \end{gathered}
+\end{equation}
+Since $d\le f(h)-\gamma(y_2+y_3)$, affinity and
+\eqref{trans:nearcheck} give $h>.27$ and $y_2+y_3<.04$.
+Cauchy's inequality applied to $\beta u+gh$ gives $M_0<.18$.
+Replacing $.4$ by $.18$ in $f$ now excludes $g\le.14$
+by the bounds at $0,.5$. Thus $z<0$ since $z\le.14$, and
+$z_Y>0$ follows since otherwise $f(0)<d$ would suffice.
+Now $u<.433$, proving the high row of \eqref{trans:Q}.
+
+\emph{Case $V\in\calN^1$.}
+By \eqref{trans:extM} and Cauchy's inequality we have $M_0\le.2$.
+Now \eqref{trans:extJ} at $t=0$ forces $z_Y>0$ since $z=-g$.
+Put $h_*=\min(h,.422)$. Then
+$u\le B_0-ph_*-(h-h_*)$ by the strip bound up to $.422$ and
+thereafter by $u\le\sqrt{r-h^2}$, whose right side at $.422$
+is below $B_0-.422p$ and then has derivative less than $-1$.
+Since $\beta>g$ we have
+\[
+ d+\gamma(y_2+y_3)\le\beta(B_0-ph_*)+gh_*+.2\xi .
+\]
+Linear interpolation in \eqref{trans:extJ} gives $h>.211$.
+It also gives $y_2+y_3<.014$ for $h\le.25$ and $y_2+y_3<.08$
+for $h\ge.25$. Using $u\le B_0-ph$ yields the low and high rows,
+respectively.
+
+\emph{Pairs involving $\calN_5$ or $W$.}
+Any two members of $\calN$ agree in sign on at least one axis,
+so their sum has length at least $.6$. By the parallelogram
+identity their squared distance is at most $4r-.6^2<1$.
+
+For $Y$ as in \eqref{trans:Q} and $X=(x,t)\in W\cup\calN_5$
+in the same coordinates, $x_1\le0$ gives
+$-Y\cdot X\le\sqrt{2r(.21^2+.04^2)}-.211H<d$ by the bound
+$y_2^2+y_3^2\le2(M^2+J^2)$. For $x_1>0$ we have
+\[
+ -Y\cdot X\le Ux_1+M|x_2-x_3|+J(|x_2|+|x_3|)-t_0t .
+\]
+For $X\in\calN_5$ this is at most
+$.455\cdot.336+.21\cdot.016+.04\cdot.672-.211\cdot.14<d$
+since $x_2,x_3$ have the same sign.
+For $X\in W$ let $\sigma$ denote its sign as before.
+The check \texttt{fifth} of \file{fifth.py} verifies the
+respective upper bounds
+\begin{equation}\label{trans:qcheck}
+ \begin{aligned}
+ Ua+M(b-\sigma c)+J(b+c)-t_0t&<d
+       &&(x_1=a,\ a\le B_0-pt),\\
+ Ub+M(a-\sigma c)+J(a+b)-t_0t&<d
+       &&(x_1\le b).
+ \end{aligned}
+\end{equation}
+To see the second bound when $x_1=c$ and $\sigma=-1$, the
+increase $U(b-c)$ compensates for replacing $a+b$ by $a+c$ in the
+term with coefficient $M$. When $\sigma=1$ use $a-b\le a-c$.
+
+Finally, for $V\in\calN_5$, $X\in W$ the same check gives
+\begin{equation}\label{trans:ncheck}
+ -V\cdot X\le .322a+.318b+
+ \begin{cases}
+ -.309c,&\sigma=1,\\
+ .318c,&\sigma=-1
+ \end{cases}
+ -.14t<d .
+\end{equation}
+Indeed $V\in\calN^0$ and \eqref{trans:nearcheck} applies.
+Rearrange the absolute products to bound their sum by
+$\alpha a+\beta b+\gamma c$. When $\sigma=1$, at least
+$2\gamma c$ can be subtracted since some signs match if $c>0$.
+
+\emph{Pairs within $Q$.}
+Compare $Y,Y'\in Q$ in the original coordinates, marking for
+each the axis used first in \eqref{trans:Q}. Its magnitude is at
+most $U$ and the remaining two have magnitudes at most $P=M+J$
+differing by at most $2J$. If the horizontal product is negative,
+the latter two have matching signs in the normalized coordinates,
+so their magnitudes sum to at most $2J$.
+Use primes for the parameters of $Y'$.
+
+For the same marked axis the horizontal contribution to
+$-Y\cdot Y'$ is at most
+\[
+ UU'+2JP'+2J'P .
+\]
+For a negative horizontal product this follows by using the sum bound just
+given. Otherwise choose horizontal signs of product one for both
+points, allowing arbitrary compatible completions of product one at zeros.
+If the marked signs match, use $2PP'\le UU'$. If they differ,
+exactly one of the other signs differs. The two remaining
+products then enter with opposite signs, and their difference
+in absolute value is bounded by $2JP'+2J'P$ by subtracting
+one factor at a time.
+
+For different marked axes the bound is $UP'+U'P$.
+With two nonnegative horizontal products at most two terms
+contribute positively and $PP'\le\min(UP',U'P)$.
+For a negative horizontal product use the sum bound $2J\le P$
+for that point, interchanging the points if necessary.
+Subtracting $t_0t'_0$ from these bounds gives the following upper
+bounds for $-Y\cdot Y'$ by direct substitution.
+\[
+ \begin{array}{cccc}
+ \toprule
+ \text{marked axes}& \text{low, low}&\text{low, high}&\text{high, high}\\
+ \midrule
+ \text{same}&.169&.168&.172\\
+ \text{different}&.144&.153&.158\\
+ \bottomrule
+ \end{array}
+\]
+All entries are below $d$.
+\end{proof}
+
+\subsection{Transfers to the same label}
+
+\begin{lemma}\label{trans:together}
+Two points of $W$ with choices having the same target $t$, including
+enlarged choices, are at distance less than one. If $X\in W$ has
+such a choice with target $t$ and a witness $V\in\calN_t$, the
+choice cannot be enlarged. In that case $V$ is a replacement
+satisfying all the conditions of Proposition~\ref{conflicts}(iii).
+\end{lemma}
+\begin{proof}
+Write $m_+=\psi(a-b,c)$ for the positive case of the projection
+bound, valid as an upper bound for both signs. We use
+\eqref{basic} and \eqref{height} in the form
+\begin{equation}\label{trans:small}
+ a+b\le\sqrt{2(r-d^2/r)}<.654,\qquad m_++h^2\ge d^2/r>.104 .
+\end{equation}
+Every choice satisfies $b-c<.05$. Indeed, in the last row
+of \eqref{trans:rows} a violation gives
+$b>.32$, $c<.277$ and $a-b<.014$, so
+$m_++h^2<.014^2/2+.277^2+.16^2<.104$.
+
+Replace $x_l$ by $s_l|x_l|$ in each choice, a change of
+at most $2\eta$ per coordinate. The error in a dot product is at
+most $12R\eta$. When we bound retained magnitudes by the respective
+$b+\eta$, the terms involving $\eta$ cost at most another
+$(2R+1)\eta$, so $10^{-6}$ suffices in all.
+For a common target, equal retained axes give identical signs
+after replacement. The vertical contribution to the negative dot
+product is at most $.212/2$ even when one point is in $\calN_t$,
+so this case is harmless. Distinct retained axes give opposite
+signs on precisely these two axes.
+
+Consider first two choices at $X,X'\in W$, denoting parameters
+of the second by primes. Bound the magnitude of $X$ on any
+controlled axis by $U=\min(a,B_0-ph)$. If $a>B_0-ph$ we may
+improve this to $U=b$, since the dominant axis must be the
+third and the choice cannot be enlarged. Set $P=a$ for $b'\le.30$
+and $P=U$ for $b'>.30$. Define $U',P'$ by interchanging the points.
+According to the number $n$ of enlarged choices we have
+\begin{equation}\label{trans:aa}
+ -X\cdot X'\le
+ \begin{cases}
+ Pb'+bP',&n=0,\\
+ UU'+bb',&n=1,\\
+ Ub'+bU',&n=2
+ \end{cases}
+ -cc'-hh'+10^{-6}<d .
+\end{equation}
+Indeed for $n=0$ the axis retained by $X'$ must be controlled
+when $b'>.30$, and conversely. For $n=1$ the enlarged choice
+retains a controlled dominant axis, so on that axis we use $UU'$.
+On the other retained axis we can use $bb'$ up to the allowed
+error. For $n=2$ each retained axis is dominant in one point and
+secondary in the other. In every case the unretained axis contributes
+at most $-cc'$ after sign adjustment. The strict inequality is
+the box check in \file{transfers.py} detailed below.
+
+Now let $X$ retain $j$ and let its witness $V\in\calN_t$ retain
+$i\ne j$. The case $c>.27$, $h<.16$ is impossible since the two
+opposite signs and one matching sign give
+\[
+ -X\cdot V\le .336\cdot.654-.300\cdot.27+.212\cdot.16+10^{-6}<d .
+\]
+Thus the choice cannot be enlarged. For $u=|x_i|$ and $e\ge b-c$
+the other two axes contribute at most
+$\alpha b-\gamma c\le\alpha e+\xi b$ up to the allowed errors.
+Since $|v_i|=\min(|v_1|,|v_2|)\le\beta$, we have
+\begin{equation}\label{trans:cross}
+ d\le-X\cdot V\le\beta u+\alpha e+\xi b-hz+10^{-6}
+ \le\beta u+\alpha e+\xi b+gh+10^{-6}.
+\end{equation}
+Suppose $u\le b$ and use $e=.05$. If $V\in\calN^0$, use
+$2b^2+h^2\le r$ and the check \texttt{near} of \file{base.py} to get
+\begin{equation}\label{trans:minor}
+ -X\cdot V\le
+ R\sqrt{(\beta+\xi)^2/2+g^2}+.05\alpha+10^{-6}<d .
+\end{equation}
+If $V\in\calN^1$, then $3b-.05\le a+b+c\le\sqrt{3(r-h^2)}$,
+so \eqref{trans:cross} gives
+\[
+ -X\cdot V\le R\sqrt{(\beta+\xi)^2/3+g^2}
+ +.05(\alpha+(\beta+\xi)/3)+10^{-6}<d
+\]
+by \eqref{trans:extA}. Hence $u=a>b$ and the dominant axis $i$
+is controlled. The sign vector $w$ of $v$ differs from $s$
+precisely at $i,j$. For $V\in\calN^1$ all replacement conditions
+now follow from \eqref{trans:ext}, since $(w,-1)\cdot V\ge3\gamma+g$.
+
+It remains to consider $V\in\calN^0$. The fourth row of
+\eqref{trans:rows} cannot hold because $i$ is controlled. The
+fifth was already excluded. Therefore we may take $e=.026$
+for $h<.20$ and $e=.010$ for $h\ge.20$.
+
+We claim $h\le.14$ implies $a<.45$. Suppose $a\ge.45$ and $h\le.14$.
+If $a-b\ge2c$ we have
+$m_++h^2\le(B_0-ph)^2/3+h^2<.104$ by convexity and checking
+$0,.14$. If $a-b<2c$, then $a/3<b\le.654-a$, so
+\[
+ m_+\le (a-b)^2/2+b^2\le(2a-.654)^2/2+(.654-a)^2<.081
+\]
+by monotonicity in $b$ and convexity for $.45\le a\le.4905$.
+Both cases contradict \eqref{trans:small}.
+
+Use $C=.45$ up to $h=.14$, $C=1$ thereafter, and put
+$T=\min(C,B_0-ph)$. If $g\le.12$, the check \texttt{near} of
+\file{base.py} gives
+\begin{equation}\label{trans:low}
+ -X\cdot V\le\beta T+\xi(.654-T)+\alpha e+gh+10^{-6}<d ,
+\end{equation}
+using $a\le T$, $\beta>\xi$ and $a+b<.654$ in
+\eqref{trans:cross}. Thus $g>.12$, and the same check gives
+$3\gamma+g>1.06$. If $z\ge0$, using $-hz\le-.12H$
+in \eqref{trans:cross} yields
+\[
+ -X\cdot V\le
+ .336(B_0-pH)+.016(.654-B_0+pH)+.336\cdot.026-.12H+10^{-6}<d.
+\]
+Consequently $z=-g$, and \eqref{trans:near} gives the remaining
+conditions in \eqref{trans:replacement}.
+\end{proof}
+
+\subsection{The compact cover}
+
+\begin{proof}[Proof of Proposition~\ref{conflicts}]
+For $X\in W'$ call a choice with target $t$ \emph{available}
+if every point of $(K_t\cap K')\cup\calN_t$ is at distance less
+than one from $X$. Let $E$ be the set of points of $W'$ with no
+available choice. For fixed $(s,j)$ availability is relatively
+open by the strict tests and compactness of the target
+(an empty target gives no obstruction). For the enlarged choices
+this uses the entire controlled-axis rule, including the range
+already covered by the fifth row of \eqref{trans:rows}.
+Hence $E$ is compact. A unit pair in $E$ satisfies (i) by
+Lemma~\ref{trans:separate}. For each permitted pair $(s,j)$ at either endpoint,
+unavailability supplies a witness in $K_t\cap K'$ or in $\calN_t$.
+In the second case Lemma~\ref{trans:together} gives the replacement.
+When $c>.27$, $h<.16$ this second case is impossible. Since
+a compatible label satisfies the strict sign tests, both (ii)
+and (iii) follow.
+
+Otherwise $E\cup Q\cup\calN_5$ contains no unit pair by
+Lemma~\ref{trans:fifth}. Take a relatively open neighbourhood
+$O$ of this compact union in $K$ whose closure still has no unit
+pair. Such a neighbourhood exists by uniform continuity of
+distance and compactness, allowing the empty set.
+On $W'\setminus O$ choose finitely many compact pieces covering
+it, each with a fixed available choice. Indeed take a
+finite subcover by relative balls whose closures in $W'\setminus O$
+lie in the respective open sets of availability, and use these
+closures. Let $A_t$ be the union of the pieces with target $t$.
+
+Set $P_t=A_t\cup\calN_t$. It contains no unit pair by
+Lemma~\ref{trans:together} for $A_t$, the sum bound for $\calN$,
+and availability for the cross pairs. Nor is there a unit pair
+between $P_t$ and $(K_t\cap K')\setminus O$, by availability
+and Lemma~\ref{trans:fifth}. Since the sets are compact, both
+properties persist on replacing $P_t$ by the closure of a
+sufficiently small relatively open neighbourhood $U_t$ in $K$.
+The five compact sets
+\[
+ \overline O,\qquad
+ \left((K_t\cap K')\setminus\left(O\cup\bigcup_s U_s\right)\right)
+       \cup\overline{U_t}\qquad(t\in\Sg_1)
+\]
+cover $K$ since $K\setminus K'\subset\calN\subset O\cup\bigcup_s U_s$.
+Every unit pair of an original cell loses at least one endpoint
+from the set difference by Lemma~\ref{trans:separate}, since
+$W'$ is also covered by these open sets. Thus no displayed set
+contains a unit pair. Each nonempty member attains its diameter,
+contrary to hypothesis. Hence $E$ contains a unit pair.
+
+Undoing the reflections preserves the sign changes at $i,j$,
+the horizontal dot products and the two controlled axes.
+The vertical coefficient in \eqref{trans:replacement} becomes
+$-\eps$. This proves the proposition for each side.
+\end{proof}
+
+\subsection{Integer verification for the transfers}
+
+We use \file{base.py} for estimates on $\calN^0$, \file{fifth.py}
+for the region of original witnesses and the two rows of
+\eqref{trans:Q}, and \file{transfers.py} for \eqref{trans:aa}.
+In units $S=10^6$, the integers \texttt{R}, \texttt{D},
+\texttt{B} represent $r,d,B_0$ scaled by $S^2$, while \texttt{P}
+and, where used, \texttt{ROOT} represent $p$ and the upper bound
+$.563915$ for $R$, scaled by $S$.
+Lengths are scaled by $S$, their squares by $S^2$. Lower bounds
+use floor division and integer square roots. Upper bounds use
+ceiling division or add one to a floor square root. Inside such a
+root, flooring the radicand leaves the floor of the root unchanged.
+All comparisons are integer comparisons, with assertions enabled.
+
+\paragraph{The check \texttt{near} in \file{base.py}.}
+Cover $[0,.173]$ by closed intervals $[g_-,g_+]$ of length $.0001$.
+On each interval bound $\gamma$ below by $c_0$, the square root of
+the relevant right side for $\gamma^2$ in \eqref{trans:near} at
+$g_+$. The two intervals meeting at $H$ cover the respective
+branches of the disjunction there.
+Intervals with $3c_0^2+g_-^2>r$ are empty. Otherwise use
+\[
+ \begin{gathered}
+ \alpha\le a_0=\min(.336,\sqrt{r-g_-^2-2c_0^2}),\qquad
+ \beta\le b_0=\sqrt{(r-g_-^2-c_0^2)/2},\\
+ \xi\le L=\min(.016,a_0-c_0).
+ \end{gathered}
+\]
+The code substitutes $b_0,L,g_+$ in $f$, using $c_0$ on the
+right for $\gamma$. For $f(.5)-.22\xi$ it directly uses $.18L$
+in place of $.4L$. In the squared comparison it uses $b_0,g_+$
+on the left and $L$ on the right, where $d-.4L>0$.
+The two intervals meeting at $.14$ verify the two implications
+in \eqref{trans:nearcheck} there. For \eqref{trans:minor} compare
+$r((b_0+L)^2+2g_+^2)$ with $2(d-.05a_0-10^{-6})^2$, whose
+parenthesis is positive. In \eqref{trans:low} substitute $b_0,L$
+for $\beta,\xi$ since $0<T<.654$, and use $a_0,g_+$ for
+$\alpha,g$. On $[H,.14]$, $[.14,.20]$, $[.20,.5]$ take
+$(C,e)$ respectively $(.45,.026)$, $(1,.026)$, $(1,.010)$.
+The minimum in $T$ uses one fixed branch per interval, so checking
+both endpoints of each interval suffices. Intervals up to $.12$
+verify this test, and those starting at $.12$ or above check
+$3c_0+g_->1.06$.
+
+\paragraph{The check \texttt{near} in \file{fifth.py}.}
+For the two rows in the proof of Lemma~\ref{trans:separate}
+the integer \texttt{rate} is $10^4D$. Use consecutive closed
+intervals $[h_0,h_1]$ with respective cut points
+\[
+ (.045,.065,.075,.085,.095,.115),\qquad
+ (.045,.060,.065,.070,.075,.081).
+\]
+Subdivide $[H,.212]$ in $g$ into closed intervals $[g_0,g_1]$
+of length $.0001$. In \eqref{trans:range} round $k$ up and use
+$h_1$ to bound the denominator below, checking positivity.
+Bound $f$ above first by the Cauchy bound at $g_0$. Refine that
+bound whenever a sign test for $\partial f/\partial h$ succeeds
+with outward rounding.
+\begin{itemize}
+\item If $g_1A(h_0)\le Dh_0q(g_1)$, $f$ is nonincreasing in $h$
+throughout the box. Use $A(h_0)q(g_0)+h_0g_1$ as another upper bound.
+\item If $g_0A(h_1)\ge Dh_1q(g_0)$, $f$ is nondecreasing in $h$.
+Use $A(h_1)q(g_0)+h_1g_1$ as another upper bound.
+\end{itemize}
+Here \texttt{C} is the floor of $SA(h_1)$, so
+$\texttt{C}+1$ gives the corresponding upper bound in the second
+test's estimate. Discard a box only when the resulting upper
+bound on $f$ is strictly below $d$.
+
+Round the quotient in \eqref{trans:range} up to get $e$.
+In \eqref{trans:range2} bound $q$ by its values at $g_1,g_0$
+from below and above, respectively. Use the resulting upper bounds
+on $\alpha,\beta,\xi$ and lower bound on $\gamma$ to check
+$\alpha<.336$, $\gamma>.300$, $\xi<.016$. For $g_0<.12$
+check $\gamma>.309$ and the strict second bound on $\gamma^2$
+in \eqref{trans:near} with $g=g_0$. This includes $g=.12$.
+For $g_0\ge.12$ check $3\gamma+g_0>1.0601$ and the strict forms
+of \eqref{trans:extM}--\eqref{trans:extA} with $g=g_1$.
+The last comparison after clearing factors and squaring is
+\[
+ 3r\big((\beta+\xi)^2+3g_1^2\big)
+ <\big(3(d-2\cdot10^{-6})-.05(3\alpha+\beta+\xi)\big)^2 .
+\]
+Both $d-.4\xi$ and the parenthesis on the right are positive
+even with the upper bounds, since the bound for $\beta$ is at
+most the one for $\alpha$.
+
+\paragraph{Bounds for the two box checks.}
+For $X\in W$, use $m=m_X$ or the positive upper bound $m=m_+$,
+and put $q=\rho_X^2-m$. In both cases the original witness gives
+$d\le R\sqrt{m+h^2}$, and expanding the unit distance gives
+$1\le q+(R+\sqrt{m+h^2})^2$. Hence
+\begin{equation}\label{trans:boxes}
+ \begin{gathered}
+ (a+b)^2/2\le q\le r-d^2/r<.213837,\quad
+ m\le q/2<.106919,\\
+ h^2\ge\max\{d^2/r-m,\ (\sqrt{1-q}-R)^2-m\}.
+ \end{gathered}
+\end{equation}
+In particular, by \eqref{cap}, if
+$\sqrt m\le.149244<d\sqrt{r-.25}/r$,
+\[
+ h\ge .364-2\sqrt{r-.25}\sqrt m
+ \ge .364-.521537\sqrt m .
+\]
+This also holds with $m_+$, since the threshold then holds for
+$m_X$ and the lower bound decreases with $m$.
+
+Both checks start from $[0,.564]\times[0,.327]^2$ for $(a,b,c)$,
+which suffices by \eqref{trans:boxes} and $a^2\le r$. They tighten
+the endpoints using $a\ge b\ge c$, discard inconsistent boxes,
+and bound $\rho_X^2$ from below by the sum of the lower squares.
+For $m_+$ use the upper bounds for $a-b$ and $c$, since $\psi$
+is nondecreasing in each argument on the nonnegative quadrant.
+For a negative point with its actual $m_X$, use
+$\max(y,0)^2/3$ with $y$ the upper bound for $a-b-c$.
+Cap either upper bound at $.106919$. For a lower bound on $q$
+use both $\rho_X^2-m$ and $(a+b)^2/2$. Discard strict violations
+of \eqref{trans:boxes} or the ball bound, using $h\ge H$ and
+the refinements below.
+
+\paragraph{The check in \file{transfers.py}.}
+Here \texttt{cell} uses $m_+$, so
+$q=(a+b)^2/2+\max(a-b-2c,0)^2/6$ exactly.
+The separate lower bounds for the two terms further bound $q$
+from below. To bound $q$ from above use the upper endpoints for
+$a,b$ and the lower endpoint for $c$, then cap at $.213837$.
+Indeed $q$ increases with $a,b$ and is nonincreasing in $c$,
+as differentiation shows. The code uses this upper bound in the
+second height estimate in \eqref{trans:boxes}. Even after rounding
+$\sqrt{1-q}$ down and $R$ up the difference is positive.
+The bound for $\sqrt m\le.149244$ is used only when the upper
+estimate for $\sqrt m$ meets this threshold.
+Further necessary tests are $b-c\le.05$ and $b+ph\le B_0$, as
+some controlled coordinate has magnitude at least $b$.
+For a pair of boxes, \texttt{settled} tests \eqref{trans:aa}.
+For each point compute the upper bound on $U$ from the upper
+endpoint of $a$ and the upper bound for $B_0-ph$. If this is
+strictly below the lower endpoint of $a$, use the upper endpoint
+of $b$ instead and rule out an enlarged choice at this point.
+Otherwise allow for an enlarged choice whenever the upper endpoint
+of $c$ exceeds $.27$ and the lower endpoint of $h$ is below $.16$.
+In the first line of \eqref{trans:aa} use $U$ for $P$ only when
+the lower endpoint of $b'$ exceeds $.30$, and conversely for $P'$.
+Test the second line when at least one point still allows an
+enlarged choice, and the third when both do. All positive
+products are bounded above, and $cc'+hh'$ below. The margin
+$10^{-6}$ is $S$ in squared units.
+
+\paragraph{The check \texttt{fifth} in \file{fifth.py}.}
+Here use each sign with its actual $m_X$, and the first height
+bound in \eqref{trans:boxes}. For the negative sign and $y<0$,
+\eqref{negative} gives
+$h\ge\min(.432,.364-.301y)$ since
+$.301<2\sqrt{(r-.25)/3}<.301110$.
+For $0\le y\le.25$ use $h\ge.364-.301110y$.
+Indeed when the actual difference $a-b-c$ is nonnegative,
+$\sqrt m\le y/\sqrt3<.149244$, and when it is negative
+\eqref{negative} gives at least $.364$.
+Discard a box if the height lower bound exceeds $.5$.
+Test \eqref{trans:ncheck} and both lines of \eqref{trans:qcheck}
+for each row of \eqref{trans:Q} by taking upper bounds term by term. In the first line of
+\eqref{trans:qcheck} also cap $a$ by $B_0-pt$ using the height
+lower bound, skipping that line only if the cap is strictly below
+the lower endpoint of $a$.
+
+In either recursive check an undecided box is split at an integer
+midpoint, with both children containing the midpoint. The split
+uses the greatest width, weighted by $(3,2,2)$ across both triples
+for \file{transfers.py}. Failure to split an undecided box raises an error.
+Thus successful termination verifies strict inequalities on a
+cover of the full domains, including the boundaries.
+
+The additional box checks in \file{base.py} are unnecessary for
+these conclusions.
+
+\section{The dominant axis of a conflict}\label{axis}
+
+\begin{lemma}\label{axislemma}
+In any conflict of Proposition~\ref{conflicts}, each endpoint has a
+unique dominant axis. These axes coincide and the coordinates on that axis
+have opposite signs. If the endpoints are both positive or both
+negative, their dominant axis is the third axis.
+\end{lemma}
+
+\begin{proof}
+Write the endpoints as $X=(x,\eps h)$ and $Y=(y,\eps g)$, with
+ordered horizontal magnitudes $a,b,c$ and $i,j,k$ respectively.
+Both have original witnesses. Choose a dominant axis at each end,
+allowing arbitrary choices in ties. Call the choice aligned if the
+axes coincide and the two coordinates there have opposite signs.
+We will exclude all unaligned choices and then treat aligned choices
+on a controlled axis for pairs of the same endpoint sign.
+
+\paragraph{Pair inequalities.}
+By \eqref{dot}, $-x\cdot y\ge d+hg>0$, so neither horizontal vector
+vanishes. Any upper bound $F$ for $-x\cdot y$ must satisfy
+\begin{equation}\label{axis:pair}
+ F\ge d+hg,\qquad \rho_X^2+\rho_Y^2+2F+(h-g)^2\ge1 .
+\end{equation}
+The following table lists the seven tests in \file{axes.rs}.
+The first five concern unaligned choices. The last two concern aligned
+choices on a controlled axis. In a mixed pair let $X$ be positive.
+Assign $a,i$ to the chosen axes and break any remaining ties
+arbitrarily. For instance, the axis of $c$ refers to the one so
+assigned, even if $b=c$.
+\[
+\begin{array}{lllc}
+\toprule
+ \text{Run} & \text{Signs} & \text{Additional information} & F\\
+\midrule
+ \texttt{controlled=false} & +,+ & & aj+bi-ck\\
+ \texttt{kind=1} & -,- & & aj+bi-ck\\
+ \texttt{kind=0} & +,- & c\text{ on a controlled axis} & aj+bi+ck\\
+ \texttt{kind=3} & +,- & c\text{ on axis 3, } i\text{ controlled} & aj+bi+ck\\
+ \texttt{kind=4} & +,- & c,i\text{ both on axis 3} & ci+aj+bk\\
+\midrule
+ \texttt{kind=2} & -,- & & ai+bj-ck\\
+ \texttt{controlled=true} & +,+ & & ai+bj-ck\\
+\bottomrule
+\end{array}
+\]
+For distinct chosen axes, the selected entries $a,i$ cannot be
+paired in the scalar product. The sum of absolute products is then
+at most $aj+bi+ck$ by rearrangement, first matching $a$ with the
+larger of $j,k$, then matching $i$ with $b$. For a common axis the
+ordinary rearrangement bound is $ai+bj+ck$. If the endpoint signs
+agree and all coordinates are nonzero, at least one horizontal
+coordinate product is positive, saving at least $2ck$ in the bound
+on $-x\cdot y$. If a coordinate vanishes then $ck=0$. Finally, for
+a common axis with equal coordinate signs we have
+$-x\cdot y\le-ai+bj+ck\le bj\le aj+bi-ck$. In \texttt{kind=4},
+$c$ is paired
+with $i$, so the remaining products contribute at most $aj+bk$.
+
+\paragraph{Witnesses on controlled axes.}
+Multiply heights by $\eps$ so that $X$ has height $h$ and $Y$
+height $g$. At any positive endpoint, written as $X$, suppose that
+$c>.27$ and $h<.16$. Write $s$ for its horizontal sign vector.
+Proposition~\ref{conflicts}(ii) gives a witness in $K_{\pi_l(s)}$
+for each controlled axis $l$. Multiplying horizontal coordinates
+and labels by $s$ makes $x$ nonnegative and the target label
+positive only at $l$. Thus \eqref{strip} applies for each controlled
+axis among the two secondary axes, with parameters
+\[
+ (u,\Delta)=(b,a-c)\quad\text{or}\quad (c,a-b)
+\]
+according to the axis retained. At least one is controlled. In the
+mixed rows we use the $c$ axis in \texttt{kind=0} and the $b$ axis
+in \texttt{kind=3} and \texttt{kind=4}. Ties here can be ordered independently of
+the normalization of an original witness since these extra witnesses
+are available on every controlled axis.
+
+\paragraph{Using width in one mixed case.}
+We use one more bound in \texttt{kind=3} when
+\begin{equation}\label{axis:trigger}
+ c>.27,\qquad h<.16,\qquad aj+bk<d+hg,\qquad bi<d+hg .
+\end{equation}
+The closer $Y$ is to a tilted support plane, the tighter the
+constraint below on the position of a witness for $X$.
+
+After the sign changes just described and possibly exchanging axes
+1 and 2, we have $X=(a,b,c,h)$ with $c$ still on axis 3.
+If the chosen maxima were on the same axis, the coordinate signs
+would agree there and $-x\cdot y\le bj\le aj+bk$, contrary to
+\eqref{axis:trigger} and $-x\cdot y\ge d+hg$. Thus $i$ is on axis 2,
+the other controlled axis. If $y_2=i$ we again have
+$-x\cdot y\le aj+bk$. Hence $y_2=-i$. The product of the three
+horizontal coordinates of $Y$ in this normalization is negative,
+so $y_1,y_3$ are nonzero with the same sign. Positive values would
+give $-x\cdot y\le bi$. It follows that $y_3\le-k$.
+
+Let
+\[
+ u=(0,-1,0,p)/(2B),\qquad v=(0,1,-.32,.22).
+\]
+In the transformed coordinates the bounds on the two controlled
+axes persist. By \eqref{bounds} the supports of $K$ in directions
+$\pm u$ are each at most $1/2$, hence both equal $1/2$ by
+Lemma~\ref{widthone}. Take corresponding support points $A_+,A_-$. As
+$u\cdot(A_+-A_-)=1$ and $|A_+-A_-|\le1$, we have $A_-=A_+-u$.
+Consequently
+\[
+ |Y-A_+|^2=|Y-A_-|^2-2u\cdot Y
+ \le 1-(i+pg)/B=:E^2,\qquad E\ge0.
+\]
+Take the witness $Z=(z,t)$ for $X$ retaining axis 2, so its normalized
+label is $(-1,1,-1)$. Then
+$|Y-u-Z|\le |Y-A_+|+|A_{-}-Z|\le E+1$, and therefore
+\[
+\begin{aligned}
+ -v\cdot Z &\le |v|(1+E)-v\cdot(Y-u)\\
+ &\le 1.073(1+E)-.856634+i-.32k-.22g=:C_0 .
+\end{aligned}
+\]
+Indeed $v\cdot Y\ge -i+.32k+.22g$, $|v|<1.073$ and
+$-v\cdot u=(1-.22p)/(2B)>.856634$.
+Extract $.05(-v\cdot Z)+.251(-z_2-pt)$ from $-X\cdot Z$.
+By \eqref{bounds} this term is at most $.05C_0+.251B$.
+The remaining coefficient vector is
+$-(a,b-.301,c+.016,h-.10638)$ against $Z$. Since $z_1+z_3\ge0$,
+the mean of the first and third coefficients contributes at most
+zero. Applying Cauchy--Schwarz and \eqref{dot} gives
+\begin{equation}\label{axis:width}
+ d\le .251B+.05C_0+
+ R\sqrt{(b-.301)^2+(a-c-.016)^2/2+(h-.10638)^2}.
+\end{equation}
+This argument uses no height restriction on $Z$.
+
+\paragraph{Directions from two positive endpoints.}
+For the last row suppose the dominant axis $m$ is already known
+to be unique at each end, as will follow from the first five rows.
+Describe the tests at $X$, with heights still multiplied by $\eps$.
+Use the sorted nonnegative coordinates of $X$ in which its original
+witness $Z$ has horizontal part in $T_{--+}$, placing the retained
+minimum last in a tie. Put $\xi=(-1,1,-1,-1)$. If $\xi\cdot Z\le C$,
+then for every $\lambda>0$,
+\begin{equation}\label{axis:direction}
+ d\le\lambda C+
+ R\sqrt{(a-b-2\lambda)^2/2+(c-\lambda)^2+(h-\lambda)^2}.
+\end{equation}
+Indeed $d\le-X\cdot Z$, and in $(-X-\lambda\xi)\cdot Z$ the mean
+of the first two coefficients is $-(a+b)/2$ while the corresponding
+coordinates of $Z$ have nonnegative sum. Drop this contribution
+and apply Cauchy--Schwarz.
+
+Let $A(X)$ mean that at least one of the first three rows of
+\eqref{trans:rows} holds, namely
+\[
+ (h<.20,\ b-c<.026)\quad\text{or}\quad
+ (h<.34,\ b-c<.010)\quad\text{or}\quad b-c<.002 .
+\]
+When $A(X)$ holds, $c>0$ and $b<.30$, take the horizontal sign
+vector $s$ of $X$ and the axis $l$ carrying $b$ in this ordering.
+These satisfy \eqref{trans:choice} even for $l=3$. By
+Proposition~\ref{conflicts}(iii) we have two possibilities.
+A witness in $K_{\pi_l(s)}$ gives the same implication as
+\eqref{axis:direction} with $b,c$ interchanged and direction
+$(-1,-1,1,-1)$. Alternatively, the replacement point already has
+projection greater than $1.06$ in this very direction. Indeed the
+corresponding label is obtained from $s$ by reversing positions
+$m,l$, the first two sorted positions.
+
+Let $D_C(X)$ mean that for some
+$\lambda\in\{.07,.10,.12,.14,.15\}$ the right side of
+\eqref{axis:direction} is strictly less than $d$. Write $D'_C(X)$
+for the exchanged test. For $C=1.001$ or $1.01$, success of the
+first test gives $\ell(q,-\eps)>C$ on undoing the coordinate changes.
+Under the stated conditions on $A(X),c,b$, success of the exchanged
+test gives the same conclusion for its direction in either of the two
+possibilities. Both horizontal directions belong to $\Sg_\theta$.
+They differ at the two secondary positions and both oppose the
+sign of $x$ on the dominant axis.
+
+\paragraph{Finite verification.}
+We give the integer bounds used by \file{axes.rs}. Each endpoint
+starts in
+\[
+ [0,.563915]\times[0,.327]^2\times[H,.5]
+\]
+in the order $(a,b,c,h)$. Indeed \eqref{basic} gives $2b^2\le q_X$.
+The initial integer comparisons, after clearing denominators and
+squaring positive quantities, verify
+\[
+\begin{gathered}
+ R<.563915,\qquad B<.534884,\qquad d^2/r>.104163,\qquad
+ Q_0<.213838<2(.327)^2,\\
+ .149244<d\sqrt{r-.25}/r,\qquad
+ .2996\sqrt3<2\sqrt{r-.25}<.521537,\qquad
+ .534884\cdot.327<d .
+\end{gathered}
+\]
+Lengths have scale $S=10^6$, squares scale $S^2$. The program
+constants \texttt{R,D,B,L} store $r,d,.534884,.213838$ at scale
+$S^2$. The initial comparisons use 128-bit integers and the box
+bounds use signed 64-bit integers with overflow checks enabled.
+For a square at scale $S^2$, \texttt{rt} takes the floor of the
+square root of its nonnegative part, and \texttt{rup} adds one
+to this floor.
+
+From \eqref{basic} we also have $a+b\le\sqrt{2Q_0}<.653968$,
+where the last comparison uses the exact $Q_0$.
+In \texttt{trim}, propagate $a\ge b\ge c$ and reduce the upper
+bounds for $a,b$ using this sum bound. Discard empty intervals.
+Write underlines and overlines for lower and upper
+endpoints. Enclose $\rho_X^2$ by the sums $v,w$ of squares of
+lower and upper endpoints. For an upper bound $M$ on $m_X$ use
+\[
+ \psi(\bar a-\underline b,\bar c)
+ \quad\text{or}\quad
+ (\bar a-\underline b-\underline c)_+^2/3
+\]
+for positive or negative points respectively. The two pieces of
+$\psi$ agree at their junction and are increasing in each
+nonnegative argument. Round fractions up and cap at $.106919$
+by \eqref{basic}. A lower bound $Q$ on $q_X$ is the larger of $v-M$
+and
+\[
+ (\underline a+\underline b)^2/2+
+ (\underline a-\bar b-2\bar c)_+^2/6
+\]
+with fractions rounded down. Reject $v>r$ or $Q>.213838$.
+
+Apply \eqref{height} with $M,w,Q$ in place of $m_X,\rho_X^2,q_X$,
+using $.104163$ for the lower bound on $d^2/r$ and rounding
+$2R\sqrt{1-Q}$ up. If the upper root of $M$ is at most $.149244$,
+\eqref{cap} gives a further lower height bound by subtracting the
+upward rounded product $.521537\sqrt M$ from $.364$.
+For negative points with $\bar a<\underline b+\underline c$ use
+\eqref{negative} with $.75-r=.432$ and slope rounded down to
+$.2996$. For an upper bound use $\sqrt{r-v}$ and
+$(.534884-\underline b)/p$, since at least one controlled coordinate
+has magnitude at least $b$. Use $\underline a$ in place
+of $\underline b$ when the program specifies the dominant axis as
+controlled, namely at both ends in the last two rows and at $Y$
+in \texttt{kind=3}, with letters changed accordingly. If the
+numerator is negative, even truncation
+towards zero in the integer quotient gives a bound below $H$.
+
+At a positive endpoint, use \eqref{strip} for an extra witness
+only if $\underline c>.27$ and $\bar h<.16$. For each of the two
+possible $(u,\Delta)$ and each $t\in\{0,.02,.04,.05,.09,.13,.18\}$
+try $\lambda=(\underline u-t)_+$. Also try $.2875$ when
+$\underline u\ge.2875$. Compute a lower bound on
+\[
+ \left(\frac{d-.534884\lambda}{.563915}\right)^2
+ -(\bar u-\lambda)^2-\bar\Delta^2/2
+\]
+by rounding the positive quotient down and the subtracted half
+up. Here $\lambda\le\underline u\le.327$. If the resulting
+bound $z$ is positive, \eqref{strip} forces $h\ge p\lambda+\sqrt z$
+for that choice of controlled axis. Round both terms down. Take
+the strongest bound for each axis. With two positive endpoints
+use the weaker of the two bounds at each end, and in a mixed pair
+use the specified controlled axis at the positive end. Reject
+whenever the lower height exceeds the upper height.
+
+The pair test \texttt{feasible} takes upper endpoints for positive
+terms in $F,\rho_X^2,\rho_Y^2$ and lower ones for subtractions
+in $F$. It bounds $hg$ from below and uses
+$\max(\bar h-\underline g,\bar g-\underline h)$ for $|h-g|$ in
+\eqref{axis:pair}. In \texttt{kind=4} the sign flag ensures that
+$c$ remains paired with $i$ even when the two boxes are exchanged.
+
+In \texttt{kind=3} the routine \texttt{separated} first restores
+the positive endpoint to the first position. Apply \eqref{axis:width}
+only after verifying \eqref{axis:trigger} throughout the box, using
+upper bounds on $aj+bk,bi$ and a lower bound on $hg$. Since $i+pg\le B$
+and $B>.5$,
+\[
+ E^2\le 2(.534884-\underline i-p\underline g).
+\]
+Take the upper root for $E$, then use $\bar i,\underline k,\underline g$
+in $C_0$. Its constant term is $.216366$, and
+$.216366-.32\cdot.327-.22\cdot.5>0$, so adding $19$ before integer
+division by $20$ rounds $.05C_0$ up at scale $S^2$. For each square
+in \eqref{axis:width} use the larger endpoint square of the linear
+expression. Round the half and square root up. Reject only if the
+resulting upper bound on the right side is strictly less than $d$.
+
+Only the last row allows acceptance by \texttt{good}. It certifies
+one of the following alternatives, with endpoint notation applied
+locally.
+\begin{enumerate}
+\item At each endpoint $a>b$, $c>0$, $b<.30$ and $D_{1.001}(X)$
+hold. At least one endpoint also satisfies $A(X)$ and $D'_{1.001}(X)$.
+\item In some order, $X$ has $a>b$, $c>0$, $b<.30$, $A(X)$,
+$D_{1.01}(X)$ and $D'_{1.01}(X)$, and the pair satisfies
+\[
+ a+i+.21(c-k)+.55(h+g)>1.16044 .
+\]
+\end{enumerate}
+For each multiplier the routine \texttt{l1} bounds the three
+squares in \eqref{axis:direction} by the larger endpoint squares
+of the linear expressions. It rounds the half and square root up,
+uses $.563915$ for $R$, and requires strict inequality. The first
+alternative uses \texttt{regular} at both ends and the exchanged
+test at an active end.
+The flag \texttt{active} requires at least one clause of $A(X)$
+to hold throughout the box. For the second, \texttt{special} uses
+lower endpoints in the sum except for $\bar k$ in the negative term.
+Both endpoint orders are tested.
+
+For every remaining box pair, \texttt{visit} selects a horizontal
+interval of maximum weighted width among all six, with weights
+$(3,2,2)$ at each end.
+Exchanging the endpoints exchanges their entire records. The two
+closed children share the integer midpoint rounded down, and both
+must pass after trimming or be discarded by trimming. Failure to
+subdivide an undecided pair returns failure to the main assertion.
+Thus the checks cover real coordinates including all ties and
+interval boundaries.
+
+\paragraph{Conclusion of the checks.}
+The first six runs in the table exclude all their box pairs. Since any tie
+would allow a choice of distinct axes, the first five rows give
+uniqueness and alignment. The sixth excludes two negative endpoints
+on a controlled dominant axis.
+
+In the last row every surviving box pair satisfies one of the two
+alternatives. The first gives three distinct directions with
+$\ell(q,-\eps)>1.001$. Indeed the two from one endpoint differ
+on the secondary axes, and the one from the other differs on the
+dominant axis. In the second alternative let $m$ be the dominant
+axis and $\sigma$ the sign of $x_m$. The two directions from $X$
+exhaust the labels $q\in\Sg_\theta$ with $q_m=-\sigma$, both with
+$\ell(q,-\eps)>1.01$. Also $x_m=\sigma a$ and $y_m=-\sigma i$.
+Both endpoints are positive, so the sum bound implies
+\eqref{avoid:sum} with $\delta=-1$, including when $k=0$.
+These alternatives contradict the respective exclusions of
+Corollary~\ref{avoid}.
+\end{proof}
+
+\section{Mixed conflicts on a controlled axis}\label{mixed}
+
+\begin{lemma}\label{mixedlemma}
+A conflict with one positive and one negative endpoint cannot have a
+controlled dominant axis.
+\end{lemma}
+
+\begin{proof}
+Write $X=(x,\eps h)$ for the positive endpoint and $Y=(y,\eps g)$
+for the negative one. By Lemma~\ref{axislemma} their unique dominant
+axes coincide, with $x_m=\sigma a$ and $y_m=-\sigma i$ on this axis
+$m$. Suppose $m$ is controlled, so $a+ph\le B$ and $i+pg\le B$.
+We will force the two labels $q\in\Sg_\theta$ with $q_m=-\sigma$
+to be strong, together with
+\begin{equation}\label{mixed:sum}
+ a+i+.21(c+k)+.55(h+g)>1.16044.
+\end{equation}
+This contradicts Corollary~\ref{avoid} since $Y$ is negative.
+
+We work on boxes for $a,b,c,i,j,k$, with bounds for $h,g$ attached.
+Underlines and overlines denote lower and upper bounds.
+Whenever $c>0$, let $v=\operatorname{sgn}(x)\in\Sg_\theta$.
+In local calculations we multiply horizontal coordinates and labels
+by $v$ componentwise and heights by $\eps$. Any permutation carries
+the controlled axes with it.
+
+\paragraph{A sufficient test for the two labels.}
+Suppose throughout a box that
+\begin{equation}\label{mixed:terminal}
+ c,h\ge.10,\qquad h<.20,\qquad b<.30,\qquad b-c<.026 .
+\end{equation}
+For each $l\ne m$ we have $|x_l|\le b$, so $(v,l)$ satisfies
+\eqref{trans:choice} and the first row of \eqref{trans:rows}.
+Write $q$ for $v$ with entries $m,l$ reversed. By
+Proposition~\ref{conflicts} there is either a witness for $X$ in
+$K_{\pi_l(v)}$ or a replacement $V$ with $(q,-\eps)\cdot V>1.06$.
+The latter already suffices.
+
+In the witness case put $m$ first and $l$ last in the local
+horizontal coordinates. Then $X=(a,b_2,b_3,h)$ with
+$\{b_2,b_3\}=\{b,c\}$, and the witness $Z$ has label $(-1,-1,1)$,
+so $Z_1+Z_2\ge0$. For $L=(-1,1,-1,-w)$ and $t>0$, the first two
+entries of $X+tL$ have positive sum. Removing their mean in
+$-(X+tL)\cdot Z$ gives
+\[
+ d\le-X\cdot Z\le tL\cdot Z+
+ R\sqrt{(a-b_2-2t)^2/2+(b_3-t)^2+(h-wt)^2}.
+\]
+Use $R_0=.563915>R$ and $B_0=.534884>B$. For $(w,C)=(1,1.001)$,
+it therefore suffices that for some $t\in\{.05,.07,.03,.09,.01\}$,
+\begin{equation}\label{mixed:l1}
+ Ct+R_0\sqrt{D_1/2+(\bar b-t)^2+D_2}<d,
+\end{equation}
+where
+\begin{align*}
+ D_1&=\max\{(\underline a-\bar b-2t)^2,(\bar a-\underline c-2t)^2\},\\
+ D_2&=\max\{(\underline h-wt)^2,(\bar h-wt)^2\}.
+\end{align*}
+Indeed $b_3-t>0$, and the two maxima use the extreme values of the
+respective differences. Hence $L\cdot Z>C$. In the original frame
+$L=(q,-w\eps)$, and the two choices of $l$ give exactly the two
+required labels. The program also requires \eqref{mixed:l1} for
+$(1.15,1.040)$ and $(1.2,1.054)$, allowing different $t$. These
+extra tests only restrict which boxes can finish here.
+
+\paragraph{Bounds for each endpoint.}
+For this paragraph write $a,b,c,h$ for either endpoint's variables.
+Use \eqref{basic}--\eqref{negative} with $s_*=\sqrt{r-.25}$ and
+\begin{gather*}
+ Q_0<.213837,\qquad d^2/r>.104163,\\
+ .149244<d s_*/r,\qquad \sqrt3\cdot.301109<2s_*<.521537 .
+\end{gather*}
+In particular $2b^2\le Q_0$, so the initial intervals are
+$[0,R_0]$ for $a$, $[0,.326984]$ for $b,c$, and $[H,.5]$ for $h$.
+Enforce $a\ge b\ge c$ on the interval ends. Let $P_-,P_+$ be the
+sums of squares of the lower and upper horizontal bounds respectively.
+An upper bound $M$ for the squared projection in Lemma~\ref{projection}
+is the smaller of $.213837/2$ and
+\[
+ \begin{cases}
+ \psi(\bar a-\underline b,\bar c)&\text{at a positive endpoint},\\
+ (\bar a-\underline b-\underline c)_+^2/3&\text{at a negative endpoint}.
+ \end{cases}
+\]
+Here $\psi$ is nondecreasing in both variables on the nonnegative
+quadrant by its two formulas. Use
+\[
+ Q_-=\max\{P_--M,\;(\underline a+\underline b)^2/2+
+             (\underline a-\bar b-2\bar c)_+^2/6\}
+\]
+as a lower bound for $q$ in \eqref{basic}. Discard the box if
+$P_->r$ or $Q_->.213837$. Apply \eqref{height} with $M,P_+,Q_-$
+in place of the squared projection, squared horizontal length and
+$q$. Use \eqref{cap} if $\sqrt M\le.149244$, and \eqref{negative}
+at the negative endpoint if $\bar a<\underline b+\underline c$.
+Intersect the height interval with these lower bounds and the
+upper bounds $\sqrt{r-P_-},(B_0-\underline a)/p$.
+
+\paragraph{When a controlled secondary axis gives a witness.}
+Return to the original notation for $X,Y$. We can apply
+\eqref{strip} to the controlled axis $l\ne m$ in two situations.
+First, if $c>.27$ and $h<.16$, Proposition~\ref{conflicts} gives
+the prescribed witness for each controlled axis, including $m$.
+Second, suppose $c>0$ and at least one of the first three rows of
+\eqref{trans:rows} holds throughout the box. The choice $(v,l)$
+satisfies \eqref{trans:choice}. In this case we first test whether
+a replacement is possible.
+
+Order the local horizontal axes with $m$ first and $l$ second.
+A replacement has coordinates $V=(-u_1,-u_2,u_3,-z)$ with
+$u_1,u_2,u_3,z\ge0$ and $|u_j-u_3|\le.016$ for $j=1,2$.
+Put $A=\bar a$, $F=\bar b$,
+$G=\underline c$ and $\lambda=(A+F-G)/3$. By \eqref{dot},
+\begin{align*}
+ d\le-X\cdot V
+ &\le A u_1+F u_2-G u_3+\bar h z\\
+ &=\lambda(u_1+u_2+u_3)+(A-\lambda)(u_1-u_3)
+             +(F-\lambda)(u_2-u_3)+\bar h z\\
+ &\le R_0\sqrt{3\lambda^2+\bar h^2}+
+             .016\big(|A-\lambda|+|F-\lambda|\big).
+\end{align*}
+Thus a strict upper bound below $d$ ensures the witness in
+$K_{\pi_l(v)}$ in the second situation as well.
+
+With such a witness, write $u=|x_l|$ and let $\Delta$ be the
+difference between the other two magnitudes, taken in decreasing
+order. The possibilities for $(u,\Delta)$ are $(b,a-c)$ and
+$(c,a-b)$. Try $t=(\underline u-z_0)_+$ for
+\[
+ z_0\in\{0,.01,.02,.03,.04,.05,.07,.09,.13,.18,.21\}.
+\]
+Since $t\le u\le.326984$, we have $d-B_0t>0$. By \eqref{strip},
+\[
+ J=\left(\frac{d-B_0t}{R_0}\right)^2
+       -(\bar u-t)^2-\bar\Delta^2/2>0
+ \quad\Longrightarrow\quad h\ge pt+\sqrt J.
+\]
+Use the best lower bound over $t$ for each possibility, then the
+smaller of the two bounds, since the box records no axis order.
+
+\paragraph{Pair tests.}
+Let $P=(a,b,c)$ and $Q=(i,j,k)$. By \eqref{dot} and rearrangement,
+\[
+ P\cdot Q\ge d+hg,\qquad |P+Q|^2+(h-g)^2\ge1.
+\]
+Test these using the upper coordinate bounds and
+$|h-g|\le\max\{\bar h-\underline g,\bar g-\underline h\}$.
+For every $t\ge0$ the first inequality and the ball give
+\[
+ |100P-tQ|^2
+ \le 10000(r-\underline h^2)+t^2(r-\underline g^2)
+                  -200t(d+\underline h\,\underline g).
+\]
+Take for $t$ the floor of $100$ times the ratio of the upper bounds
+for $\sqrt{r-\underline h^2}$ and $\sqrt{r-\underline g^2}$. Bound
+the left side below by summing the squared distances from zero of
+the three coordinate intervals. A violation discards the box.
+
+\paragraph{A comparison with two support points.}
+Some boxes need a further exclusion. Here the program requires
+\begin{equation}\label{mixed:trigger}
+ c>.27,\qquad h<.16,\qquad i>j,\qquad
+ b(j+k)<d+hg,\qquad ai<d+hg.
+\end{equation}
+In local coordinates with $m$ first and the other axes sorted by $X$,
+\[
+ X=(a,b,c,h),\qquad Y=(-i,-j_2,-j_3,g),\qquad
+ \{j_2,j_3\}=\{j,k\}.
+\]
+Indeed the first coordinate of $Y$ is negative by
+Lemma~\ref{axislemma}. Its other two coordinates have the same
+sign because $Y$ is negative. If both were positive we would have
+$-X\cdot Y\le ai-hg<d$. The test on $b(j+k)$ is redundant here.
+By Proposition~\ref{conflicts} there is a witness $Z$ for $X$ with
+label $(1,-1,-1)$, obtained by retaining the controlled dominant axis.
+
+Put
+\[
+ U=(-1,0,0,p)/(2B),\qquad V=(1,0,-.32,.22).
+\]
+The two supports in directions $\pm U$ are at most $.5$ by
+\eqref{bounds}. They sum to one by Lemma~\ref{widthone}. Thus support
+points $A_+,A_-$ in these directions satisfy $A_+-A_-=U$ by the
+diameter bound. Expanding $|Y-A_-|^2\le1$ gives
+\[
+ |Y-A_+|^2\le1-2U\cdot Y=1-(i+pg)/B=:E^2.
+\]
+We have $|Y-U-Z|\le|Y-A_+|+|A_--Z|\le E+1$, so
+\begin{align*}
+ -V\cdot Z&\le |V|(1+E)-V\cdot(Y-U)\\
+ &\le 1.073(1+E)+i-.32k-.22g-.856634=:C_0
+\end{align*}
+since $j_3\ge k$, $|V|<1.073$ and
+$-V\cdot U=(1-.22p)/(2B)>.856634$.
+Extract $.251(-Z_1-pZ_4)+.05(-V\cdot Z)$ from $-X\cdot Z$.
+The remainder is $-(a-.301,b,c+.016,h-.10638)\cdot Z$.
+As $Z_2+Z_3\ge0$, the mean of the middle coefficients contributes
+at most zero. Using $-Z_1-pZ_4\le B$ gives
+\begin{equation}\label{mixed:anchor}
+ d\le .251B_0+.05C_0+
+ R_0\sqrt{(a-.301)^2+(b-c-.016)^2/2+(h-.10638)^2}.
+\end{equation}
+
+To bound $E$, set $\eta=B_0-i-pg$. Then $0\le E^2\le\eta/B_0$
+and $\eta\le B_0-\underline i-p\underline g$.
+We can improve this when $0\le i-j-k\le.25$ throughout the box.
+Indeed $\sqrt{m_Y}=(i-j-k)/\sqrt3\le.25/\sqrt3<.149244$, so
+\eqref{cap} gives
+\[
+ g+\kappa(i-j-k)\ge2d,\qquad \kappa=2s_*/\sqrt3.
+\]
+Put $\mu=.502$, $\nu=.024$. Add the nonnegative expressions
+$P\cdot Q-hg-d$ and $\mu(g+\kappa(i-j-k)-2d)$ to $\nu\eta$.
+Bound the resulting linear form in $(i,j,k,g)$ by Cauchy--Schwarz,
+replacing negative coefficients by zero. This yields
+\begin{align}
+ \nu\eta &\le R_0|W|+\nu B_0-(1+2\mu)d,\label{mixed:slack}\\
+ W&=\big((a+\mu\kappa-\nu)_+,(b-\mu\kappa)_+,
+          (c-\mu\kappa)_+,(\mu-h-\nu p)_+\big).\notag
+\end{align}
+Use $.151156<\mu\kappa<.151157$ with the appropriate sign in each
+coefficient. If an upper bound for $\eta$ or for the right side of
+\eqref{mixed:slack} is negative the box is impossible. Otherwise
+tighten the upper bound for $\eta$ by division by $\nu$ when
+\eqref{mixed:slack} applies. Bound $C_0$ above using the resulting
+bound for $E$, $\bar i,\underline k,\underline g$. In
+\eqref{mixed:anchor} take the larger of the squared endpoints of each
+difference interval. An upper bound strictly below $d$ excludes
+the box.
+
+\paragraph{Exhaustion and rounding.}
+The program \file{mixed.rs} applies \file{trim} to both initial
+boxes and to the changed endpoint after each split. This enforces
+the individual bounds, including the controlled secondary witness
+test, and rejects empty intervals. A pair reaching \file{visit}
+is first checked by \file{feasible} using the pair tests.
+Then \file{good} checks \eqref{mixed:sum} using lower bounds,
+\eqref{mixed:terminal} and \eqref{mixed:l1} via \file{l1}, as well
+as $a>b$, $i>j$, $b(j+k)<d+hg$ and $ai<d+hg$. Success proves the
+desired contradiction on the box. Otherwise \file{anchor} tries
+the support point comparison under \eqref{mixed:trigger}.
+It has an additional preliminary requirement that for some
+$t\in\{0,.05,.10,.15,.20,.25,.29\}$,
+\[
+ B_0t+R_0\sqrt{(\bar a-\underline b)^2/2+
+              (\bar c-t)_+^2+(\bar h-pt)_+^2}<d .
+\]
+This guard can only skip a comparison. Our exclusion always uses
+the controlled dominant axis and does not need a strip on the
+third axis.
+
+If unresolved, bisect a horizontal interval of greatest weighted
+width. Use weights $(3,2,2)$ for each endpoint, multiplying the
+weights at $X$ by $16$ when $\underline c>.27$ and $\bar h<.16$.
+Both closed children include the integer midpoint rounded down.
+Failure to split internally causes the verification to fail.
+
+The scale is $S=10^6$ for lengths and ordinary multipliers.
+The constants \file{R}, \file{D}, \file{B}, \file{L} store
+$r,d,B_0,.213837$ times $S^2$. The multiplier in $100P-tQ$ is
+an unscaled integer, and $wt$ in \eqref{mixed:l1} is exact for
+the listed values. The scalar checks in \file{constants} use
+integer squares. The functions \file{rt} and \file{rup} take the
+integer square root of the positive part, respectively without
+and with one added. Products and quotients used as bounds are
+rounded outwards. We detail the sign-sensitive steps.
+\begin{itemize}
+\item Round $M$ up and $Q_-$ down. In \eqref{height} round the
+subtracted radical up. Use the upper root in the test for
+\eqref{cap} and in its subtracted term. If $B_0-\underline a<0$,
+the upper bound for the height already excludes the box even if
+integer division rounds towards zero.
+\item For the replacement test use $3\lambda=A+F-G$ exactly
+and round up both terms of the final bound. In $J$ round the
+positive quotient down before squaring, and the subtracted
+half-square up. Use the new height bound only for a strictly
+positive lower bound on $J$.
+\item In \file{anchor}, \file{gap} bounds $\eta$ and \file{slack}
+bounds the right side of \eqref{mixed:slack}, both at scale $S^2$.
+The division by $\nu$ rounds up. In \file{lag} flooring the
+scaled quotient for $\eta/B_0$ before taking the integer square
+root and adding one gives an upper bound for $E$. The bound
+\file{val} for $C_0$ is checked nonnegative before division by
+twenty with upward rounding.
+\end{itemize}
+The traversal succeeds with $10638117$ calls of \file{visit}.
+Thus every possible conflict under the assumed axis condition
+leads to a contradiction.
+\end{proof}
+
+\section{Pairing the conflicts across the two sides}\label{pair}
+
+Take one conflict on each side as in Proposition~\ref{conflicts}.
+By Lemmas~\ref{axislemma} and~\ref{mixedlemma},
+the third axis is uniquely dominant at all four
+endpoints, and within each conflict the third coordinates have opposite
+signs. We must still allow a conflict with two negative endpoints.
+
+\begin{lemma}\label{pairlemma}
+Both conflicts are mixed. Their negative endpoints have third coordinates
+of the same sign.
+\end{lemma}
+
+\begin{proof}
+We compare two matchings of the four endpoints. The original pairs have
+distance one. Pairing across the two sides, we match each endpoint to
+the one with opposite third coordinate sign. These new distances are at
+most one. We assign a positive number to each endpoint so that the two
+matchings yield bounds on the \emph{same} product. To make the bounds meet in the most
+delicate case, we will compare the original witnesses of two endpoints
+with the same third coordinate sign.
+
+\paragraph{Quantities at an endpoint.}
+Write $\sigma_X=1$ for a positive endpoint and $\sigma_X=-1$ for a
+negative one. This classification is distinct from the sign of $x_3$.
+We may take $\theta=1$ by reversing all horizontal coordinates and
+labels together if $\theta=-1$. This preserves the classification,
+the matchings and \eqref{bounds}.
+
+For $X=(x,\eps h)$ write $a=|x_3|>b\ge c$ as before and set
+\[
+ M(X)=\frac{a}{\sqrt d+\delta_X/(2\sqrt d)}.
+\]
+Fix an original witness, a common cell and a normalization as in
+Lemma~\ref{projection} for each endpoint. In these local coordinates
+the endpoint, witness and common label are
+\[
+ (a,b,\sigma_X c,\eps h),\qquad (-u,v,-w,-\eps t),\qquad (-1,-1,1).
+\]
+The original third axis now comes first, so the last two horizontal
+axes are controlled. The cone gives $v,w\ge u$ and $v+w\ge0$.
+Keep the choice fixed in all comparisons and put
+\[
+ L_X=t+.4(v+w).
+\]
+
+\paragraph{Product bounds.}
+For any two endpoints $X,Y$ with opposite third coordinate signs let
+the ordered absolute horizontal coordinates of $Y$ be $i>j\ge k$
+and its absolute height $g$. Write $\mathrm P,\mathrm N$ for positive
+and negative, in the indicated order. In the next three tables the entries
+mean
+\[
+ \begin{array}{ll}
+ M(X)M(Y)>1+e&\text{on the same side at distance one},\\
+ M(X)M(Y)<1-f&\text{on opposite sides}.
+ \end{array}
+\]
+We first use the tables to prove the lemma and then verify their
+entries. The basic bounds use $E=1.022$ and
+$D_Y=.900$ if $.385\le i\le.490$, $D_Y=.971$ otherwise, and
+likewise $D_X$ with $a$ in place of $i$.
+\begin{equation}\label{pair:basic}
+ \begin{array}{c|cc}
+ &1+e&1-f\\ \hline
+ \mathrm{PP}&1&1\\
+ \mathrm{PN}&D_Y&E\\
+ \mathrm{NN}&E^2&D_XD_Y
+ \end{array}
+\end{equation}
+
+There are two choices of weights, called $\mathrm A$ and $\mathrm B$.
+Each assigns $A_X=1-\kappa(X)$ and $C_X=1+\eta(X)$ to positive
+endpoints and $\gamma(Y)$ to negative ones, with
+$0<A_X\le1\le C_X$ and $\gamma(Y)>0$. The values are specified
+below. The two choices give the following bounds subject to the
+indicated conditions on the \emph{second} endpoint.
+\begin{equation}\label{pair:weighted}
+ \begin{array}{c|cc|cc}
+ &1+e&1-f&\mathrm A&\mathrm B\\ \hline
+ \mathrm{PP}&C_X&A_X&\text{always}&L_Y\le.546\\
+ \mathrm{PN}&A_X\gamma(Y)&C_X\gamma(Y)&L_Y\le.603&\text{always}
+ \end{array}
+\end{equation}
+In particular, the first row with choice $\mathrm A$ implies
+the first row of \eqref{pair:basic}.
+
+Write $D'=x_1y_1+x_2y_2$ in the original axes. With choice $\mathrm B$
+we also have the following bounds, without a condition on $L_Y$.
+The lower bound requires $-D'\le T$ and the upper bound requires
+$D'\le T$, each independently.
+\begin{equation}\label{pair:sign}
+ \begin{array}{c|c|cc}
+ &T&1+e&1-f\\ \hline
+ \mathrm{PP}&(b-c)k&C_X&A_X\\
+ \mathrm{PN}&0&\gamma(Y)&\gamma(Y)
+ \end{array}
+\end{equation}
+
+\paragraph{Comparing the matchings.}
+Let $\Pi$ be the product of the four $M$'s. From \eqref{pair:basic}
+alone we get the following contradictions.
+\begin{itemize}
+\item Two $\mathrm{PP}$ conflicts give $1<\Pi<1$. Two $\mathrm{NN}$
+conflicts give $E^4<\Pi<1$. One of each gives $E^2<\Pi<E^2$,
+since both new pairs are mixed.
+\item For a mixed conflict $X,Y$ with $Y$ negative and an
+$\mathrm{NN}$ conflict $U,V$, name $V$ so the new pairs are
+$X,V$ and $Y,U$. Then $D_YE^2<\Pi<ED_YD_U$, impossible since $D_U<E$.
+\item For two mixed conflicts whose negative endpoints $Y,V$ have
+opposite third coordinate signs, the new pairs are $\mathrm{PP}$
+and $\mathrm{NN}$. This gives $D_YD_V<\Pi<D_YD_V$.
+\end{itemize}
+
+It remains to exclude a mixed conflict $X,Y$ with $Y$ negative and
+a $\mathrm{PP}$ conflict $U,V$. Name $U$ so that $U,X$ have the same
+third coordinate sign. Thus $Y,V$ also have the same third coordinate
+sign. If $L_Y\le.603$, use choice $\mathrm A$ in \eqref{pair:weighted}.
+If $L_V\le.546$, choice $\mathrm B$ works. In either case the original
+pairs $X,Y$ and $U,V$ and the new pairs $X,V$ and $U,Y$ give
+\[
+ A_XC_U\gamma(Y)<\Pi<A_XC_U\gamma(Y).
+\]
+
+Suppose therefore $L_Y>.603$ and $L_V>.546$. Apply an even number
+of horizontal sign reversals to make all three coordinates of $Y$
+negative and list the original third axis first. The leading
+coordinate of $V$ is also negative. If the two minor coordinates of
+$V$ have unequal magnitudes, we claim the larger in magnitude is
+negative. Otherwise, in decreasing order of magnitude its signs are
+$(-,+,-)$, filling a possible final zero with a minus sign. In these
+shared coordinates the two original witnesses have horizontal parts
+\[
+ (u_Y,-v_Y,-w_Y),\qquad (u_V,v_V,w_V),
+\]
+up to interchange of the last two entries for $Y$. Indeed the local
+normalization of $Y$ reverses the first two signs in its own order,
+and that of $V$ reverses the first and last, also when the last
+entry is zero since the label product is preserved. As the witnesses
+are on opposite sides, their difference, taken from the witness of
+$Y$ to that of $V$, has scalar product with $(0,.4,.4,\pm1)$,
+choosing the last sign suitably, equal to
+\[
+ L_Y+L_V>.603+.546>\sqrt{1+2\cdot.4^2}.
+\]
+This contradicts the diameter bound.
+
+Consequently, after ordering the two minor coordinates of $V$, they
+are $(-j,k)$ with $j\ge k\ge0$. In a nonzero tie their signs are
+opposite and we put the negative one first. For either $X$ or $U$
+the leading coordinate is positive, so the other two are both
+nonnegative or both nonpositive, allowing zeros. Write $b,c$ for
+their ordered magnitudes. In the nonnegative case the minor scalar
+product with $V$ is at most $bk-cj\le(b-c)k$. In the nonpositive
+case its negative satisfies the same bound.
+
+Use choice $\mathrm B$. The following two comparisons are independent.
+\begin{itemize}
+\item If the minor coordinates of $X$ are nonnegative, use
+\eqref{pair:weighted} for $X,Y$ and \eqref{pair:sign} for $X,V$.
+Then $M(X)M(Y)>A_X\gamma(Y)$ and $M(X)M(V)<A_X$.
+If both are nonpositive, the minor scalar product with $Y$ is
+nonnegative. Use \eqref{pair:sign} for $X,Y$ and \eqref{pair:basic}
+for $X,V$ to obtain the same inequalities with $A_X$ replaced by one.
+\item If the minor coordinates of $U$ are nonpositive, use
+\eqref{pair:sign} for $U,V$ and \eqref{pair:weighted} for $U,Y$.
+Then $M(U)M(V)>C_U$ and $M(U)M(Y)<C_U\gamma(Y)$.
+If both are nonnegative, the minor scalar product with $Y$ is
+nonpositive. Use \eqref{pair:basic} for $U,V$ and \eqref{pair:sign}
+for $U,Y$ to replace $C_U$ by one in both inequalities.
+\end{itemize}
+Again the strict lower and upper bounds on $\Pi$ coincide.
+This proves the lemma subject to the product bounds.
+
+\paragraph{Weights.}
+In each table use $a$ for the magnitude of the leading coordinate of
+the endpoint under consideration. The tables extend beyond $R$.
+For a positive endpoint use the left table exactly when
+\[
+ \big(a<.515,\ 5c\ge4h,\ b-c\le.07\big)
+ \quad\text{or}\quad
+ \big(a\ge.515,\ c\ge.030\big).
+\]
+Otherwise put $\kappa=\eta=0$. For a negative endpoint use the
+right table.
+\[
+\begin{array}{c|cc|cc}
+ a&\kappa_{\mathrm A}&\eta_{\mathrm A}&\kappa_{\mathrm B}&\eta_{\mathrm B}\\ \hline
+ {[0,.355)}&.011&.025&.014&.018\\
+ {[.355,.380)}&.011&.029&.039&.052\\
+ {[.380,.428)}&.0105&.0325&.047&.073\\
+ {[.428,.456)}&.015&.042&.026&.0695\\
+ {[.456,.484)}&.016&.0265&.021&.055\\
+ {[.484,.515)}&.0145&.016&.017&.020\\
+ {[.515,.600)}&.152b&.152b&.152b&.152b
+\end{array}
+\qquad
+\begin{array}{c|cc}
+ a&\gamma_{\mathrm A}&\gamma_{\mathrm B}\\ \hline
+ {[0,.394)}&1&1\\
+ {[.394,.407)}&.980&.980\\
+ {[.407,.450)}&.974&.950\\
+ {[.450,.459)}&.974&.955\\
+ {[.459,.465)}&.974&.965\\
+ {[.465,.470)}&.975&.975\\
+ {[.470,.600)}&.990&.990
+\end{array}
+\]
+For both choices cap $\kappa$ at $.030$ if $a<.368$ and take the
+minimum of $\eta$ and every applicable cap below.
+\[
+ \begin{array}{c|ccccccc}
+ &a<.370&a<.389&a<.397&a<.405&h\ge.210&h\ge.240&c<.191\\ \hline
+ \text{cap}&.0295&.053&.0605&.0685&.040&.029&.030
+ \end{array}
+\]
+
+\paragraph{Necessary conditions for a violation.}
+For the basic and weighted estimates put $T=bj-\sigma_X\sigma_Y ck$.
+Then $|D'|\le T$. For equal endpoint signs, including two negative
+signs, if all coordinates are nonzero the two minor products have
+opposite signs because the third coordinates have opposite signs.
+Even in the other ordering $|bk-cj|\le bj-ck$. If a coordinate
+vanishes, $ck=0$ suffices. For mixed signs the rearrangement
+inequality gives $bj+ck$. For \eqref{pair:sign} use the indicated
+$T$ and only the corresponding one-sided condition.
+
+Put
+\[
+ Q=hg-T,\qquad F=\frac{\delta_X+\delta_Y}{2},\qquad
+ P=\frac{\delta_X\delta_Y}{4d},\qquad M(X)M(Y)=\frac{ai}{d+F+P}.
+\]
+On the same side at distance one we have $ai+T\ge-x\cdot y$ by
+$-D'\le T$. Equality in \eqref{dot} and expansion of the squared
+distance show that failure of the strict lower bound requires
+\begin{equation}\label{pair:same}
+\begin{aligned}
+ ai-Q&\ge d+F,& \rho_X^2+\rho_Y^2+(h-g)^2+2(ai+T)&\ge1,\\
+ ai&\le(1+e)(d+F+P),& Q&\le P+ed+e_+(F+P).
+\end{aligned}
+\end{equation}
+The last inequality follows by eliminating $ai$ from the first column.
+Across the two sides, $D'\le T$ and \eqref{dot} give $ai+Q\le d+F$. If the
+strict upper bound fails then $(1-f)(d+F+P)\le ai$, whence
+\begin{equation}\label{pair:cross}
+ (1-f)d\le ai\le d+F-Q,\qquad
+ F\le\frac{ai}{1-f}-d,\qquad Q\le fd+f_+F .
+\end{equation}
+
+An upper bound $F_*$ for $F$ also improves the lower bound for $hg$.
+Indeed $h^2+g^2\ge N$ for any nonnegative lower bound $N$ on
+$(2r-\rho_X^2-\rho_Y^2-2F_*)_+$. Given nonnegative lower bounds
+$h_0,g_0$ on the heights, we have
+\begin{equation}\label{pair:arc}
+ hg\ge\min\{h_0\sqrt{(N-h_0^2)_+},\,g_0\sqrt{(N-g_0^2)_+}\}.
+\end{equation}
+If $h_0^2+g_0^2\ge N$, the right side is at most $h_0g_0$.
+Otherwise decrease the heights towards $(h_0,g_0)$ until reaching
+the circle of squared radius $N$. On the allowed arc the squared
+product is $h^2(N-h^2)$, concave in $h^2$, with its minimum at
+an endpoint.
+
+\paragraph{Using an upper bound on a witness projection.}
+For the second endpoint in the $\mathrm{PN}$ row of choice $\mathrm A$
+or the $\mathrm{PP}$ row of choice $\mathrm B$ suppose $L\le L_0$,
+with $L_0=.603$ or $.546$, respectively. Use the local notation
+$a,b,c,h,\sigma$ for that endpoint. For $\sigma=1$ assume also
+$a-b\ge2c$ in this paragraph. For any $\lambda\ge0$ put
+\[
+ D_\lambda=d-\lambda L_0,\quad H_\lambda=h-\lambda,\quad
+ s_\lambda=a-b+\sigma c-.8\lambda,\quad m_\lambda=(s_\lambda)_+^2/3 .
+\]
+We claim that
+\begin{equation}\label{pair:shift}
+ D_\lambda\le H_\lambda t+\sqrt{m_\lambda(r-t^2)} .
+\end{equation}
+Indeed subtract $\lambda L$ from $au-bv+\sigma cw+ht\ge d$.
+The remaining horizontal functional has coefficients
+$(a,-b-.4\lambda,\sigma c-.4\lambda)$ on $(u,v,w)$.
+The latter vector is a nonnegative combination of
+\[
+ e_0=(1,1,1),\quad e_1=(-1,-1,1),\quad e_2=(-1,1,-1)
+\]
+with coefficients $(v+w)/2,(w-u)/2,(v-u)/2$. The functional takes
+the values $s_\lambda,-a+b+\sigma c,-a-b-\sigma c$ on these
+generators. The last two values are nonpositive. If $s_\lambda>0$,
+subtract $(s_\lambda/3)e_0$ from the coefficient vector. This
+annuls the first value and increases each of the last two by
+$s_\lambda/3$. Both remain nonpositive since
+$a-b\ge2\sigma c$ and $a+b+\sigma c\ge s_\lambda/3$.
+Thus the horizontal contribution is at most
+$\sqrt{m_\lambda}\sqrt{u^2+v^2+w^2}$, proving \eqref{pair:shift}.
+
+Use this bound only for $D_\lambda>0$. If $D_\lambda^2/r>m_\lambda$,
+then \eqref{pair:shift} forces $H_\lambda>0$, and Cauchy--Schwarz gives
+\[
+ h\ge\lambda+\sqrt{D_\lambda^2/r-m_\lambda}.
+\]
+If $\sqrt{m_\lambda}\le D_\lambda s_*/r$, where
+$s_*=\sqrt{r-.25}$, the same strict inequality holds. As in
+\eqref{cap}, $t>0$ and the function
+$(D_\lambda-\sqrt{m_\lambda(r-t^2)})/t$ decreases up to $t=.5$.
+Hence $h\ge\lambda+2D_\lambda-2s_*\sqrt{m_\lambda}$.
+In particular $h\ge\lambda+2D_\lambda$ when $m_\lambda=0$.
+
+\paragraph{The finite test for individual endpoints.}
+The verifier \file{pairs.rs} excludes violations of the three tables
+by testing \eqref{pair:same} and \eqref{pair:cross}. The four batches
+\texttt{basic}, \texttt{A}, \texttt{B}, \texttt{sign} each have two
+ordered rows. The first uses $\mathrm{PN},\mathrm{NN}$, the others
+$\mathrm{PP},\mathrm{PN}$. The flag \texttt{second} restores the
+original order at each comparison even if subdivision switches the
+boxes. Each position independently ranges over its full domain,
+so either ordering in a $\mathrm{PP}$ row is available subject to
+the stated condition on the second endpoint.
+
+Lengths and dimensionless factors use scale $S=10^6$ and squared
+lengths use $S^2$. The code constants \texttt{R}, \texttt{D},
+\texttt{B} store $rS^2,dS^2,.534884S^2$ and \texttt{P} stores $pS$.
+The routine \texttt{constants} checks the rounded bounds and the
+witness comparison by squaring or cross multiplication.
+For a positive endpoint the box coordinates are $(a,b,c)$.
+For a negative endpoint they are
+\[
+ (a,m_1,m_2)=\big(a,(b+c)/2,(b-c)/2\big).
+\]
+Thus $b=m_1+m_2$, $c=m_1-m_2$ and
+$\rho_X^2=a^2+2m_1^2+2m_2^2$. These are real boxes with no
+integrality restrictions on their points. The initial box in either
+case is $[0,.570]\times[0,.336]^2$ since $a\le R$ and
+$2b^2\le q_X\le Q_0<.213837$.
+
+The routine \texttt{trim} enforces descending order on the bounds
+of the three stored coordinates. For negative points it discards
+the box if the lower bound on $m_1+m_2$ exceeds the upper bound on $a$.
+For positive points it bounds $m_X$ from above by
+using upper bounds for $a-b,c$ in Lemma~\ref{projection}. The
+two branches are nondecreasing in both variables and agree at
+$a-b=2c$. For negative points it uses an upper bound for $a-2m_1$.
+It caps the result at $.106919$ by \eqref{basic}. Subtracting the
+upper bound for $m_X$ from the lower bound for $\rho_X^2$ gives a
+lower bound for $q_X$. The code also uses $(a+b)^2/2$, adding
+$(a-b-2c)_+^2/6$ for positive points, with all terms rounded down.
+
+The lower bound for $h$ starts at $H$. In \eqref{height} the code
+uses $d^2/r>.104163$, $R<.563915$, the upper bounds for $m_X$ and
+$\rho_X^2$, and the lower bound for $q_X$. It applies \eqref{cap}
+when the upper bound for $\sqrt{m_X}$ is at most
+$.149244<d s_*/r$, using $2s_*<.521537$.
+For negative endpoints with $2m_1>a$ throughout the box it applies
+\eqref{negative} with $2s_*/\sqrt3>.301109$.
+
+For a positive endpoint use \eqref{strip} with the original witness
+at the controlled axis of $c$, relaxing $(c-\lambda)_+^2$ to
+$(c-\lambda)^2$. Thus
+\[
+ d\le B\lambda+R\sqrt{(a-b)^2/2+(c-\lambda)^2+(h-p\lambda)_+^2}.
+\]
+When the lower endpoint of the $a$ interval is below $.515$,
+\texttt{trim} tries the nineteen values of $\lambda$ listed in the
+code, all at most $.33$. It rounds $(d-.534884\lambda)/.563915$
+down to give $L_\lambda>0$ and bounds $(a-b)^2/2+(c-\lambda)^2$
+above by $U_\lambda$, using the farther endpoint for $c$.
+Only if $L_\lambda^2>U_\lambda$ does it use
+$h\ge p\lambda+\sqrt{L_\lambda^2-U_\lambda}$.
+When $a-b\ge2c$ throughout the box, we also have
+$\rho_X^2-3m_X-2b^2=2(b-c)(a-b)\ge0$. Combining this with
+$\rho_X^2\le r-h^2$, \eqref{height} and Proposition~\ref{conflicts} yields
+\[
+ b^2\le h^2+(r-3d^2/r)/2<h^2+.002755,\qquad h\ge10b/11 .
+\]
+Also $h\ge\min(.080,100b/109)$ because the second ratio in
+Proposition~\ref{conflicts} applies up to $.081$.
+
+Only the second endpoint in the $\mathrm{PN}$ row of $\mathrm A$
+or the $\mathrm{PP}$ row of $\mathrm B$ uses \eqref{pair:shift}. In the
+positive case it also requires $a-b\ge2c$ throughout the box.
+All fifteen listed multipliers have integral $.4\lambda S$.
+The code skips those with $D_\lambda\le0$ and computes an upper bound on
+$m_\lambda$ by upward division by three after squaring the positive
+part of an upper bound on $s_\lambda$. It rounds $D_\lambda/.563915$
+down before squaring and subtracting that bound, using the resulting
+remainder only if positive. Independently it tests the derivative
+condition with an upper bound on $\sqrt{m_\lambda}$, a lower bound
+on $D_\lambda$ and $.260700<s_*$. The subtracted term uses
+$2s_*<.521537$ and is rounded up. For a negative endpoint an extra
+multiplier rounds the upper bound on $5(a-2m_1)_+/4$ up, giving
+$m_\lambda=0$ throughout the box. If $D_\lambda>0$ the code then
+uses $\lambda+2D_\lambda$, rounding $D_\lambda$ down.
+
+Every height lower bound is rounded down. The routine discards a box
+if its bounds contradict ordering, the bound on $q_X$, the ball or
+$b+ph\le B$. Given lower bounds $h_0$ on $h$ and $s$ on $\rho_X^2$,
+the ball gives $h\le\sqrt{r-s}$ and $\delta_X\le r-s-h_0^2$.
+
+\paragraph{The finite test for pairs.}
+The routine \texttt{corrections} bounds $e,f$ above by rounding
+$1+e$ up and $1-f$ down. In the basic $\mathrm{PN}$ row, $D_Y$
+needs an upper bound. Use $.900$ only when the whole $i$ interval
+lies in $[.385,.490]$ and $.971$ otherwise. In the basic
+$\mathrm{NN}$ row both $D$ factors need lower bounds. Use $.900$
+for each leading interval meeting the closed range, $.971$ otherwise.
+
+For the weights the code includes every row whose closure meets the
+interval of the leading magnitude. It encloses $\gamma$ by extrema
+over those rows. For $\mathrm{PP}$ it takes upper bounds on
+$\kappa,\eta$ by maxima whenever the correction may apply. For the
+weighted $\mathrm{PN}$ row it takes lower bounds by minima only when
+the correction must apply, and zero otherwise. Thus a box spanning
+$.515$ requires both activation tests to be considered. The proportional
+row uses the corresponding end of the $b$ interval with directed
+rounding. To cap an upper bound the condition for the cap must hold
+throughout, while for a lower bound every possible cap is imposed.
+In \eqref{pair:sign} the $\mathrm{PP}$ row uses choice $\mathrm B$
+and the $\mathrm{PN}$ row uses its $\gamma$ alone. These roundings
+preserve positive lower bounds for $1-f$.
+
+For $\mathrm{PP}$ outside \eqref{pair:sign}, the upper bound for $T$
+subtracts a lower bound on $ck$. Denote the second endpoint's
+transformed coordinates, when negative, by $m'_1,m'_2$ after the
+leading one. The other ordinary bounds use
+\[
+ T=(b+c)m'_1+(b-c)m'_2\quad(\mathrm{PN}),\qquad
+ T=2(m_1m'_2+m_2m'_1)\quad(\mathrm{NN}).
+\]
+Both are bounded above by inserting the upper endpoints. For
+$\mathrm{PN}$ first increase $m'_1,m'_2$ using $b\ge c$, then
+increase $b,c$ using the ordering of the two upper endpoints.
+For \eqref{pair:sign} it uses zero or
+$(\bar b-\underline c)\bar k$, with bars for upper bounds and
+underlines for lower bounds.
+
+In \texttt{settled} let $u=\overline{ai}+\overline T$ and $v=h_0g_0$.
+Write $\Delta$ for the square of
+$\max(\bar h-g_0,\bar g-h_0)$. The first line of \eqref{pair:same}
+requires
+\[
+ u-v\ge\max\left\{d,\,
+ \frac{1-\overline{\rho_X^2}-\overline{\rho_Y^2}-\Delta}{2}-v
+ \right\}.
+\]
+The second term subtracts the same $v$ as on the left. If the numerator
+is negative, $d$ dominates, so integer division towards zero is safe.
+For the second line the code uses $\underline{ai}$ and
+$\underline Q=v-\overline T$ on the left. On the right it uses
+upper bounds for $e,F,P$. The product of the two bounds for $\delta$
+is formed in 128 bits before division by $4d$ in scaled units.
+The quotient plus one is below $.14S^2$, safe to cast to a signed
+64-bit integer.
+
+For \eqref{pair:cross} the code first tests the two bounds on $ai$.
+It then tightens $\bar F$ with the upper bound obtained from
+$\overline{ai}$ and the positive lower bound for $1-f$, rounding
+the quotient up. This gives $F_*$ for \eqref{pair:arc}, with
+$N=(2r-\overline{\rho_X^2}-\overline{\rho_Y^2}-2F_*)_+$.
+The last test uses the better of the two lower bounds on $Q$
+and an upper bound on $fd+f_+F$. The signed terms $ed$ and $fd$
+in the two tests use the integer $dS$ exactly with the upper bounds
+on the corrections. Products involving $e_+$ or $f_+$ round their
+nonnegative factors up.
+
+All tests retain equality. A pair of boxes is settled only if neither
+violation remains possible in the specified order. The routine
+\texttt{count} splits an unsettled pair along a longest weighted edge
+(weights $3,2,2$ on each triple), includes the integer midpoint in both
+children and recomputes \texttt{trim} on the changed box. An unsplittable
+choice triggers an assertion. All eight ordered rows finish successfully
+with overflow checks enabled. Since the closed children cover the
+parent, this proves all three tables and hence the lemma.
+\end{proof}
+
+\section{Mixed conflicts with the same sign at the negative endpoints}\label{last}
+
+We now rule out the configuration of Lemma~\ref{pairlemma}.
+Consider a mixed conflict $(X,Y)$ as in Proposition~\ref{conflicts},
+with the third axis strictly dominant at both endpoints and with
+third coordinates of opposite signs.
+Write $X$ for the positive endpoint and $Y$ for the negative one.
+Their ordered horizontal magnitudes are $a>b\ge c$ and $i>j\ge k>0$,
+and their absolute heights are $h,g\ge H$.
+We compare two such conflicts by using the distance from the positive
+endpoint of one to the negative endpoint of the other. The comparison
+will also involve the distance between two original witnesses.
+
+\subsection{Two estimates}
+
+Put
+\[
+ w=j+k,\qquad \mu(Y)=i-.9\delta_Y,\qquad
+ F_\tau(Y)=\tau w-g+1.4\delta_Y.
+\]
+We will use two lists. The first consists of pairs $(\tau,L)$
+with a lower threshold $\mu(Y)\ge L$, except that the first pair
+places no restriction on $\mu(Y)$.
+\begin{equation}\label{last:tails}
+\begin{gathered}
+ (1,0),\quad(1.16,.455),\quad(1.30,.460),\quad(1.40,.465),\\
+ (1.44,.470),\quad(1.70,.495),\quad(2,.530).
+\end{gathered}
+\end{equation}
+The second list consists of rows $(\tau,L,W,E,\kappa,\lambda,\beta)$,
+read down the left block and then down the right.
+Here \emph{all entries are multiplied by $1000$} for display.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrr@{\qquad}rrrrrrr@{}}
+\toprule
+$\tau$&$L$&$W$&$E$&$\kappa$&$\lambda$&$\beta$&
+$\tau$&$L$&$W$&$E$&$\kappa$&$\lambda$&$\beta$\\
+\cmidrule{1-7}\cmidrule{8-14}
+1160&320&360&56&1000&1200&315 & 1570&427&428&105&2160&2406&430\\
+1160&360&455&41&1000&1750&350 & 1575&428&430&104&2160&2351&430\\
+1300&360&397&89&1900&2625&350 & 1580&430&431&103&2160&2323&430\\
+1300&397&460&62&1900&1750&350 & 1585&431&433&102&2160&2351&440\\
+1400&397&407&93&1900&2625&350 & 1590&433&435&100&2160&2296&440\\
+1400&407&465&83&1900&1750&350 & 1595&435&437&98&2160&2296&440\\
+1440&407&438&94&1900&2187&370 & 1600&437&439&96&2160&2241&440\\
+1440&438&470&54&1900&1750&370 & 1605&439&442&94&2160&2187&440\\
+1470&411&414&99&2160&2625&380 & 1610&442&446&91&2160&2077&440\\
+1500&414&417&104&2160&2406&390 & 1620&446&451&87&2160&1968&440\\
+1520&417&420&105&2160&2406&400 & 1640&451&456&84&1900&1859&440\\
+1540&420&422&107&2160&2406&410 & 1660&456&460&81&1900&1750&440\\
+1550&422&423&107&2160&2351&410 & 1680&460&466&80&1900&1585&440\\
+1555&423&425&107&2160&2337&410 & 1700&466&470&75&1900&1421&440\\
+1560&425&426&105&2160&2406&420 & 1700&470&483&69&1900&1312&440\\
+1565&426&427&105&2160&2351&420 & 1700&483&495&47&1900&875&440\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}[One mixed conflict]\label{last:single}
+We have $|.9a-.5|\le1.4h$. Moreover, either $b\le\tau h$
+for some pair in \eqref{last:tails} meeting its threshold, or a
+row of the second list satisfies
+\begin{equation}\label{last:row}
+ b\le\tau h,\qquad a\ge\kappa h,\qquad L\le\mu(Y)\le W.
+\end{equation}
+\end{lemma}
+
+To define a linear functional associated with $Y$, permute and reflect
+horizontal axes and, if necessary, reflect height, so that
+\[
+ Y=(-i,-j,-k,g).
+\]
+Apply the transformation to all of $K$, carrying the labels along
+under the horizontal changes. The new label product is $+1$ since
+$Y$ is negative. For each row in the second list set
+\[
+ \begin{gathered}
+ G(Y)=F_\tau(Y)-\kappa(\mu(Y)-W)_+,\\
+ c_*=\tfrac12\sqrt{1+2\beta^2},\qquad
+ \ell_Y(Z)=-\beta(Z_2+Z_3)-Z_4 .
+ \end{gathered}
+\]
+This definition on the original space is independent of any tie
+between $j$ and $k$.
+
+\begin{lemma}[A negative endpoint and its original witness]\label{last:neg}
+For any pair in \eqref{last:tails} meeting its threshold,
+$F_\tau(Y)<0$. For every row in the second list and every original
+witness $T$ of $Y$,
+\begin{equation}\label{last:negations}
+\begin{aligned}
+ \mu(Y)\ge L &\ \Longrightarrow\ G(Y)<E,\\
+ \mu(Y)\ge L,\quad G(Y)\ge-E
+ &\ \Longrightarrow\
+ F_0(Y)<-.110,\quad G(Y)<\lambda\bigl(\ell_Y(T)-c_*\bigr).
+\end{aligned}
+\end{equation}
+These implications hold even when $\mu(Y)>W$.
+\end{lemma}
+
+\subsection{Comparing the two sides}
+
+We give the deduction first, then prove the two estimates.
+
+\begin{lemma}\label{lastlemma}
+Two mixed conflicts as above on opposite sides cannot have negative
+endpoints with third coordinates of the same sign.
+\end{lemma}
+
+\begin{proof}
+Suppose they do. Take $(X,Y)$ with the smaller value of $\mu(Y)$,
+breaking a tie arbitrarily, and write $V$ for the other negative
+endpoint. In the coordinates defining $\ell_Y$ we have
+$X_1=a$, $X_4=h$, $V_1<0$, $V_4<0$.
+The label product gives $X_2X_3\ge0$ and $V_2V_3>0$.
+
+Put $A=d+\delta_X/2$. Whenever $b\le\tau h$, the distances $|X-Y|=1$, $|X-V|\le1$
+and \eqref{dot} give
+\[
+\begin{aligned}
+ A+\delta_Y/2&=-X\cdot Y\le ai+\tau h(j+k)-hg,\\
+ A+\delta_V/2&\ge-X\cdot V\ge
+ a|V_1|-\tau h(|V_2|+|V_3|)+h|V_4|.
+\end{aligned}
+\]
+Since $|.9a-.5|\le1.4h$ by Lemma~\ref{last:single}, this implies
+\begin{equation}\label{last:chain}
+ a\mu(Y)+hF_\tau(Y)\ \ge\ A\ \ge\ a\mu(V)-hF_\tau(V).
+\end{equation}
+Indeed the margins contributed by the deficits are
+$(.5-.9a+1.4h)\delta_Y$ on the left and
+$(.9a-.5+1.4h)\delta_V$ on the right.
+In particular,
+\begin{equation}\label{last:difference}
+ F_\tau(Y)+F_\tau(V)\ge(a/h)\bigl(\mu(V)-\mu(Y)\bigr)\ge0.
+\end{equation}
+If a pair in \eqref{last:tails} applies to $Y$ with $b\le\tau h$,
+then $V$ also meets its threshold. Lemma~\ref{last:neg} makes
+both summands strictly negative, a contradiction.
+
+Take a row satisfying \eqref{last:row} by Lemma~\ref{last:single}.
+Since $\mu(Y)\le W$ and $a/h\ge\kappa$, we have
+\[
+ \kappa(\mu(V)-W)_+\le(a/h)\bigl(\mu(V)-\mu(Y)\bigr).
+\]
+Thus $G(Y)+G(V)\ge0$ by \eqref{last:difference}.
+Both endpoints satisfy $\mu\ge L$, so \eqref{last:negations} first
+gives $G<E$ for each one. The nonnegative sum forces $G>-E$ for
+each, and hence both conclusions in the second line of
+\eqref{last:negations} apply at both endpoints.
+
+When $V_2,V_3<0$, we can replace one occurrence of $F_\tau$
+in \eqref{last:chain} by $F_0$. Indeed, if $X_2,X_3\le0$, the
+transverse contribution to $-X\cdot Y$ is nonpositive. Otherwise
+$X_2,X_3\ge0$ and that to $-X\cdot V$ is nonnegative.
+Subtract $\kappa(\mu(V)-W)_+$ from both sides of the resulting
+version of \eqref{last:difference}, grouping the subtraction on the
+left with the term for $V$. This gives a nonnegative sum with one
+term at most the corresponding $F_0<-.110$ and the other equal
+to the corresponding $G<E\le.110$, which is impossible.
+
+When $V_2,V_3>0$, normalizing $V$ reverses both transverse axes and
+height, up to interchanging the transverse axes. Thus
+$\ell_V=-\ell_Y$ on the same space.
+Choose original witnesses $T,T'$ of $Y,V$, respectively.
+Using the same $\beta$ and $\lambda>0$ for both in
+\eqref{last:negations} gives
+\[
+ G(Y)+G(V)
+ <\lambda\bigl(\ell_Y(T-T')-2c_*\bigr)
+ \le 2\lambda c_*\bigl(|T-T'|-1\bigr)\le0,
+\]
+since $\|\ell_Y\|=2c_*$ and both witnesses belong to $K$.
+Each sign choice gives a contradiction.
+\end{proof}
+
+\subsection{The negative endpoint and the height of its witness}
+
+We prove the two estimates with \file{last.rs}. For both checks the
+length scale is $S=10^6$, the squared length scale is $Q=S^2$,
+and geometric calculations use signed 128-bit integers with overflow
+checks. Subscripts $-,+$ denote interval endpoints. The functions
+\texttt{rt} and \texttt{rup} take the integer square root of the
+nonnegative part and that integer plus one, respectively.
+
+\begin{proof}[Proof of Lemma~\ref{last:neg}]
+In the coordinates defining $\ell_Y$, the only cell containing $Y$ is
+$K_{+++}$,
+since two negative signs in a label would violate the cell inequality
+for that pair of positions. Thus an original witness
+$T=(t,-v)$ has $0<v\le.5$ and $t_m+t_l\le0$ for $m<l$.
+Write $\delta=\delta_Y$ and, for $\alpha\ge0$, put
+\[
+ b_\alpha=(i,j+\alpha\beta,k+\alpha\beta),\qquad
+ q_\alpha=\max(i-w-2\alpha\beta,j-i-k).
+\]
+We claim that $b_\alpha\cdot t\le q_\alpha |t|/\sqrt3$.
+Let $p_m$ be the vector with a single $+1$ at $m$ and two $-1$'s.
+Then $t$ is their nonnegative combination with coefficient at $m$
+equal to minus half the sum of the other two coordinates of $t$.
+The largest of $b_\alpha\cdot p_m$ is $q_\alpha$, since $j\ge k$.
+If it is nonpositive, the claim follows because the coefficients
+sum to at least $|t|/\sqrt3$. If it is positive, take a maximizing
+$m$. For $l\ne m$, $b_\alpha\cdot(p_m+p_l)\le0$, so
+$b_\alpha-q_\alpha p_m/3$ has nonpositive inner product with all
+three generators. Cauchy--Schwarz now proves the claim.
+
+For a closed interval $I\subseteq[0,.5]$ define
+\[
+ P_I(q,u)=
+ \max_{\substack{s\ge0,\ v\in I\\s^2+v^2\le r}}
+ \left(\frac{qs}{\sqrt3}+uv-\frac{r-s^2-v^2}{2}\right),
+ \qquad
+ \Psi(q,u)=P_{[0,.5]}(q,u_+).
+\]
+Both functions are nondecreasing in each argument and convex in $u$.
+For fixed $v$, convexity in $s$ reduces the maximum to $s=0$
+and $s=\sqrt{r-v^2}$, giving the two expressions
+\[
+ uv-(r-v^2)/2,\qquad uv+q\sqrt{(r-v^2)/3}.
+\]
+The first is convex in $v$, as is the second when $q\le0$.
+For $q>0$ the second dominates and decreases for $u<0$.
+If $q>0$ and $u\ge0$, its maximum on $[0,R]$ occurs at
+$v_*=Ru/\sqrt{u^2+q^2/3}$, with monotonicity on either side.
+Thus it suffices to check the endpoints of $I$ and any such $v_*$
+in $I$. For $\Psi$ both expressions attain their maxima at $.5$
+when $q\le0$. When $q>0$, use the peak for $u_+$ capped at $.5$.
+Writing $s_*=\sqrt{r-.25}$ as in Section~\ref{cells}, we obtain
+\[
+ \Psi(q,u)=
+ \begin{cases}
+ u_+/2+\max(qs_*/\sqrt3,-s_*^2/2), & q\le 2\sqrt3\,s_*u_+,\\
+ R\sqrt{u_+^2+q^2/3}, & q>2\sqrt3\,s_*u_+ .
+ \end{cases}
+\]
+By \eqref{dot},
+\[
+ d+(\delta+\delta_T)/2=-Y\cdot T
+ =\alpha\ell_Y(T)+b_\alpha\cdot t+(g-\alpha)v .
+\]
+If $v\in I$, taking $s=|t|$ gives
+\begin{equation}\label{last:phi}
+ d+\delta/2\le\alpha\ell_Y(T)+P_I(q_\alpha,g-\alpha),
+ \qquad
+ \delta\le2\bigl(\Psi(i-w,g)-d\bigr).
+\end{equation}
+The latter follows at $\alpha=0$ since $q_0=i-w$ by $i\ge j$.
+This case is independent of $\beta$ and suffices for
+\eqref{last:tails}.
+
+The routine \texttt{psi} bounds $\Psi$ above.
+For $q>0$ its branch comparison uses exact squares.
+The routine \texttt{local} bounds $P_I$ above and retains the sign
+of $u$. When $q>0$ and $u\ge0$, it checks membership of $v_*$ in
+$I$ by comparing squares, inclusively, and uses \texttt{psi} if
+the peak belongs to $I$. In all other cases it evaluates both
+endpoints.
+For a term $q\sqrt{(r-v^2)/3}$ use the upper root for positive
+$q$ and the lower root otherwise. Rounding $(r-v^2)/2$ down before
+negation gives an upper bound.
+
+\smallskip\noindent
+\textit{Box tests.}
+The routine \texttt{check} starts with
+\[
+ (i,w,g)\in[0,.564]\times[0,.72]\times[.045,.5].
+\]
+Indeed $i\le R$ and $3w^2/4\le i^2+w^2/2\le r$.
+Tighten by $w\le2i$ and $g^2\le v_0=r-i_-^2-w_-^2/2$.
+Since $2(j^2+k^2)=w^2+(j-k)^2$ and $j\le i$, we have
+\begin{equation}\label{last:eta}
+ j-k\le\eta=\min\bigl(w_+,2i_+-w_-,\sqrt{2(v_0-g_-^2)}\bigr).
+\end{equation}
+The ball bound, $j^2+k^2\le w^2$ and \eqref{last:phi} give
+\[
+\begin{aligned}
+ \delta_-&=\max(0,r-i_+^2-w_+^2-g_+^2),\\
+ \delta_+&=\min\bigl(v_0-g_-^2,2(\Psi(i_+-w_-,g_+)-d)\bigr).
+\end{aligned}
+\]
+Round $w_-/2$ and the subtracted $w_-^2/2$ down. Discard inconsistent
+bounds. Except for $(1,0)$ in \eqref{last:tails}, the assumption
+$\mu\ge L$ requires $i_+\ge L$ and allows $\delta_+$ to be capped at
+$(i_+-L)/.9$ rounded up. Put
+\[
+ C=\kappa(i_--.9\delta_+-W)_+,\qquad
+ f=\tau w_+-g_-+1.4\delta_+-C,
+\]
+with $C=0$ for \eqref{last:tails}. The integer \texttt{cp} bounds
+$1000QC$ below by rounding $Q(.9\delta_+)$ up before subtraction.
+For \eqref{last:tails} require $f<0$.
+For a row of the second list $G\le f$, so first require $f<E$.
+The integer \texttt{bound} used here and for the seven pairs bounds
+$1000Qf$ above.
+If $f<-E$ the row is verified on the box. Otherwise check
+$1.4\delta_+-g_-<-.110$ and the following projection bound.
+
+For $\alpha>0$, put
+$\bar q=\max(i_+-w_--2\alpha\beta,\eta-i_-)$, so $q_\alpha\le\bar q$.
+Isolating $\ell_Y(T)$ in \eqref{last:phi} and using convexity
+in the second argument of $P_I$ gives, whenever $v\in I$,
+\begin{equation}\label{last:final}
+\begin{aligned}
+ G(Y)-\lambda\bigl(\ell_Y(T)-c_*\bigr)
+ &\le \tau w_++\lambda c_*-C\\
+ &\quad+\max_{x\in\{g_-,g_+\}}
+ \left[\frac{\lambda}{\alpha}
+ \bigl(P_I(\bar q,x-\alpha)-d\bigr)-x\right]\\
+ &\quad+\max_{y\in\{\delta_-,\delta_+\}}
+ \left(1.4-\frac{\lambda}{2\alpha}\right)y .
+\end{aligned}
+\end{equation}
+The routine \texttt{project} first tries $\Psi$ in place of $P_I$
+over $[0,.5]$, using $(0,0)$ to indicate this choice in
+\texttt{local}. If that fails, it requires a strictly negative
+upper bound in \eqref{last:final} on each of the seven closed
+intervals with consecutive endpoints in
+\[
+ 0,\ .30,\ .35,\ .38,\ .41,\ .44,\ .47,\ .50 .
+\]
+Each interval can use its own $\alpha$ but the same $\alpha$ must
+serve for both $x$ values. The candidates are $g_-,g_+$, their
+midpoint rounded down in scale $S$, and the numbers
+\[
+ \{.05,.25,.35,.48,.52,.60,.75\}
+ \ \cup\ \{.08,.10,.12,\ldots,.44\}.
+\]
+
+In forming $\bar q$ round the subtracted $2\alpha\beta$ down.
+Round $c_*$ up. To see the integer comparison, move $C$ to the
+right of the strict test and multiply through by $2\alpha\cdot1000S^3$.
+With $a'=S\alpha$, $z=1000\lambda$ and
+\[
+ m'=\max_{x\in\{g_-,g_+\}}
+ \bigl\{zQ(P_I(\bar q,x-\alpha)-d)-1000a'(Sx)\bigr\},
+\]
+the sufficient test is
+\[
+ 2S\bigl[a'\bigl((1000\tau)(Sw_+)+z(Sc_*)\bigr)+m'\bigr]
+ +(2800a'-zS)Qy < 2a'\,\texttt{cp},
+\]
+using upper bounds for the irrational terms and taking $y=\delta_+$
+if $2800a'-zS\ge0$, $y=\delta_-$ otherwise.
+
+Each unresolved box is split at an integer midpoint along an
+interval of maximal weighted width with weights $(10,10,9)$.
+Both closed children must pass. Lack of an interior cut or reaching
+the limit of $500000$ nodes per check causes failure. The checks
+succeed for the seven pairs and the 32 rows.
+\end{proof}
+
+\subsection{Verification for one mixed conflict}
+
+\begin{proof}[Proof of Lemma~\ref{last:single}]
+Reflect the height of the whole set if necessary to give $X,Y$
+positive heights. For the bounds on $X$, multiply the horizontal
+coordinates and the labels componentwise by a compatible label $s$,
+choosing signs at zeros to give product $\theta$. We now have
+nonnegative coordinates for $X$ and label product $+1$. The label of
+any cell containing $X$ minimizes the inner product with $x$.
+The all-positive label cannot minimize since $a>0$. The other labels
+give $2|x_l|-(a+b+c)$, where $l$ is the unique positive position.
+Thus the cell shared with an original witness retains a minimum
+coordinate. Its axis is controlled since the original third coordinate
+has strictly greater magnitude. Put this minimum last,
+even if $b=c$, so that $X=(a,b,c,h)$ and the witness is in $K_{--+}$.
+Both transverse axes are controlled after this reordering.
+
+By Proposition~\ref{conflicts}(i), $a-b\ge2c$ implies
+$b\le1.10h$. We will use the weaker $b\le1.16h$. For this proof
+the original witnesses of the two endpoints suffice.
+
+For $c>.09$ and $0\le t\le.24$, applying \eqref{dual} on the
+retained axis of the original witness gives
+\begin{equation}\label{last:tilt}
+ d\le tB+R\sqrt{\psi(a-b,c-t)+(h-pt)_+^2}.
+\end{equation}
+Here we extend the projection formula to $C=c-t<0$ by
+$\psi(\xi,C)=(\xi+C)_+^2/3$ for $\xi=a-b\ge0$.
+Indeed $(-a,-b,-C)$ has inner products $-a-b-C,-\xi+C,\xi+C$
+with the generators $(1,1,1),(1,-1,-1),(-1,1,-1)$ of $T_{--+}$.
+The first two are nonpositive since $a+b+c>.27>t$.
+For $\xi+C>0$, subtracting $(\xi+C)(-1,1,-1)/3$ leaves inner products
+$-(2a+4b+2C)/3$, $(-2\xi+4C)/3$, $0$, all nonpositive.
+This proves the formula, including zero projection for $\xi+C\le0$.
+For $C\ge0$ the formula of Lemma~\ref{projection} applies since
+$C\le b$.
+
+\smallskip\noindent
+\textit{Individual boxes.}
+The routine \texttt{visit} splits only the five variables
+$(a,b,c,i,w)$. Bounds on $h,g$ are derived from these intervals.
+The routine \texttt{constants} checks the following bounds by
+integer cross multiplication, with $Q_0=1-1/(4r)$.
+\[
+\begin{aligned}
+ R&<.563915,& B&<.534884,& Q_0&<.213838,\\
+ \sqrt{2Q_0}&<.653968,& d^2/r&>.104163,&
+ 2s_*&<.521537,\\
+ ds_*/r&>.149244,& .301109&<2s_*/\sqrt3<.301110 .
+\end{aligned}
+\]
+By \eqref{basic}, $a+b\le\sqrt{2Q_0}$ and $b\le(a+b)/2$.
+Hence the initial box for $X$ is
+\[
+ [0,.563915]\times[0,.326984]^2\times[.045,.5].
+\]
+The routine \texttt{Reg::trim} uses ordering and $a+b\le.653968$.
+It bounds $m_X$ above by rounding up $\psi(a_+-b_-,c_+)$,
+capped at $.213838/2$ by \eqref{basic}. The function $\psi$
+is nondecreasing in both arguments for the first argument nonnegative,
+as each branch has this property on its range and the branches agree
+on the boundary. Use the greater of the two lower bounds for $q_X$
+from $\rho_X^2-m_X$ and $(a_-+b_-)^2/2+(a_--b_+-2c_+)_+^2/6$.
+A lower bound above $r$ for $\rho_X^2$ or above $.213838$ for $q_X$
+excludes the box. Use \eqref{height} with upper bounds on
+$m_X,\rho_X^2,R,\sqrt{1-q_X}$, then \eqref{cap} if the upper bound
+for $\sqrt{m_X}$ is at most $.149244$. If $a_--b_+\ge2c_+$,
+also use $h\ge25b_-/29$. Round all height lower bounds down.
+The ball and $b+ph\le B$ give upper bounds, rounded up.
+
+If $c_->.09$, try $t=.04,.08,\ldots,.24$ in \eqref{last:tilt}.
+Round the positive quotient $(d-.534884t)/.563915$ down before
+squaring and subtract $\psi(a_+-b_-,c_+-t)$ rounded up.
+If the remainder is positive, $pt$ plus its square root, rounded
+down, bounds $h$ below.
+
+For $Y$ the routine \texttt{Neg::trim} starts from
+$(i,w)\in[0,.564]\times[0,.72]$. Use $w\le2i$ and
+$H\le g\le\sqrt{v_0}$ as above, allowing the upper bound to
+exceed $.5$. Here write $s=i_+-w_-$. Since $m_Y=(i-w)_+^2/3$,
+\eqref{height} gives $g^2\ge d^2/r-s_+^2/3$.
+The further lower bounds are
+\[
+ \begin{array}{ll}
+ s<0 & g\ge\min(.432,.364-.301109s),\\
+ 0\le s\le.258 & g\ge.364-.301110s .
+ \end{array}
+\]
+The first follows from \eqref{negative} since $i-w\le s$.
+The second follows from \eqref{cap} since
+$\sqrt{m_Y}\le.258/\sqrt3<.149244$. Use the earlier bound $\delta_+$ from
+$v_0$ and $\Psi$ in \eqref{last:phi} to give
+$\mu(Y)\ge i_--.9\delta_+$.
+
+\smallskip\noindent
+\textit{Joint restrictions.}
+Refer both points to the same frame. Take $\eta$ as in
+\eqref{last:eta}, here computing $2v_0=2(r-i_-^2)-w_-^2$ exactly
+before taking the upper root. Rearrangement gives
+\[
+ -2x\cdot y\le2ai+2bj+2ck
+ \le J=2a_+i_++(b_++c_+)w_++(b_+-c_+)\eta.
+\]
+Indeed we first replace $b,c$ by $b_+,c_+$, and then use
+$b_+\ge c_+$ on the coefficient of $j-k$. Set
+\[
+\begin{gathered}
+ P=a_+^2+b_+^2+c_+^2,\qquad
+ D_h=\max\{(h_+-g_-)^2,(g_+-h_-)^2\},\\
+ N=P+i_+^2+(w_+^2+\eta^2)/2+J .
+\end{gathered}
+\]
+The last division by two is rounded up.
+The dominant coordinate difference is at most one, and
+\eqref{dot} gives $2d+\delta_X+\delta_Y=-2X\cdot Y$.
+Consequently we require
+\[
+ a_-+i_-\le1,\qquad J\ge2d+2h_-g_- .
+\]
+Three more necessary tests are
+\[
+\begin{aligned}
+ P+r-g_-^2+J+D_h&\ge1,\\
+ P+h_+^2+J-2h_-g_-&\ge 2d+r,\\
+ N+D_h&\ge1 .
+\end{aligned}
+\]
+For the first and last, expand the squared distance and bound
+$|y|^2$ respectively by $r-g_-^2$ and
+$i_+^2+(w_+^2+\eta^2)/2$. For the middle test use
+$1=|X|^2+|Y|^2-2X\cdot Y$ with $|Y|^2\le r$ and $1-r=2d+r$.
+
+Now $|h-g|\ge m_0=\sqrt{(1-N)_+}$, rounded down.
+If $h_+-g_-<m_0$, then $g\ge h+m_0$, so raise $g_-$ to at least
+$h_-+m_0$ and cap $h_+$ at $g_+-m_0$.
+Recheck $g_-\le g_+$ and $J\ge2d+2h_-g_-$.
+The identity for $-2X\cdot Y$ and the ball give the further bound
+\[
+ \delta_Y\le\min\{J-2d-2h_-g_-,\ v_0-g_-^2\}.
+\]
+Use the stronger of this and the previous deficit bound. In the program
+\texttt{my} is a lower bound on $10Q\mu(Y)$.
+
+\smallskip\noindent
+\textit{Selection of a row.}
+It suffices to find a row of the second list satisfying
+$b\le\tau h$, $a\ge\kappa h$ and $\mu(Y)\ge L$.
+Indeed if $\mu(Y)>W$, then either $(\tau,W)$ occurs in
+\eqref{last:tails}, or the next row has
+$L'=W$, $\tau'\ge\tau$ and $\kappa'\le\kappa$.
+The program checks this property of the ordered list.
+In the latter case all three inequalities hold for that next row.
+Iteration must reach either \eqref{last:tails} or a row satisfying
+all of \eqref{last:row}, including the upper bound.
+
+To certify the conclusion on a box, first require
+$9a_-+14h_-\ge5$ and $9a_+-14h_-\le5$.
+If $b_+\le h_-$, the first pair in \eqref{last:tails} suffices.
+The last two pairs there are tested directly with $b_+,h_-$
+and the lower bound on $\mu(Y)$. For the remaining tests we
+can restrict to $b>h$, since $b\le h$ is already covered by the
+first pair. Keep an upper bound on $h$ for this remaining part,
+initially
+\[
+ h_{\max}=\min\{h_+,b_+,(J-2d)/(2g_-)\},
+\]
+rounding the quotient up. The last term follows from $J\ge2d+2hg$.
+
+Scan the second list in order. Skip a row unless $\mu(Y)\ge L$
+is certified and either $\kappa=1$ or $a_-\ge\kappa h_{\max}$.
+When $\kappa=1$, $a>b>h$ suffices. The row now covers every
+remaining point with $b\le\tau h$, by the iteration just proved.
+This covers the entire remainder if $b_+\le\tau h_-$ or
+$a_--b_+\ge2c_+$, since every such row has $\tau\ge1.16$.
+Otherwise the uncovered points satisfy $b>\tau h$, so cap
+$h_{\max}$ at $b_+/\tau$, rounded up, before continuing.
+This use of a reduced upper bound only affects the part still
+needing a row.
+
+If no exclusion or certificate finishes the box, split a coordinate
+of maximal weighted width, with weights $(3,2,2,3,2)$ on
+$(a,b,c,i,w)$. Both closed halves at the integer midpoint must
+pass after trimming. A maximal weighted width of at most three
+scale units on an unresolved box, or reaching $30000000$ nodes,
+causes failure. The successful check proves the lemma.
+\end{proof}
+
+\section{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $K$ had no cover by at most five compact sets of diameter less
+than one, Proposition~\ref{conflicts} would give a conflict on each
+side in the chosen frame and orientation. Lemmas~\ref{axislemma}
+and~\ref{mixedlemma} force both conflicts onto the third axis.
+Lemma~\ref{pairlemma} leaves only two mixed conflicts with the same
+third-coordinate sign at their negative endpoints, contrary to
+Lemma~\ref{lastlemma}. Thus the compact cover exists. Intersect it
+with $(X-o)/D$, assign each point to the first member containing it,
+discard empty sets and undo the normalization. Each part has diameter
+at most $D$ times the diameter of its covering set, strictly below $D$.
+\end{proof}
+
+The contraction can be taken uniform in Theorem~\ref{main}, with
+no explicit factor claimed. Indeed, the nonempty compact subsets
+of $\overline B(0,R)$ of diameter one form a compact family in the
+Hausdorff metric. To see this, pass from any sequence to a uniformly
+convergent subsequence of the distance functions on the ball, by
+equicontinuity and boundedness. The limit vanishes somewhere by
+compactness. Taking convergent subsequences of nearest points shows
+it is the distance to its zero set. This gives Hausdorff convergence,
+which preserves the diameter. For each member of the family thicken
+its five or fewer compact covering sets slightly to open sets, keeping
+their diameters strictly below one. These open sets cover all members
+in a Hausdorff neighbourhood. Take finitely many such neighbourhoods
+and use the largest of the finitely many resulting diameters.
+
+\section*{Disclosure}
+Siyuan Li organized the project and set the research goals and
+acceptance criteria. OpenAI Codex with GPT models developed the proofs,
+wrote the manuscript and verification programs, and conducted the
+internal reviews. Google Antigravity with Gemini 4 Neon helped compare
+a preliminary version of the result with the earlier paper.
+There has been no independent human verification. We make no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{fan}
+S.~Li, \emph{Five-part partitions beyond the tetrahedral cone
+threshold}, 2026,
+\href{https://github.com/SatoriYoukai/borsuk-small-radius/blob/1d684d4e88fac7cffcdcc4b7e07b12300e00d150/limit.pdf}{version \texttt{1d684d4e88fa}}.
+\end{thebibliography}
+\end{document}
